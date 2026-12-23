@@ -61,6 +61,7 @@ Prospects, free agent estimates, the 2031-32 salaries, picks and cash inside log
 | Player bonuses, ages, draft details, stats | `data/playerinfo.json`, one player per line |
 | Words on the page | `index.html` |
 | How a page looks | the file with its name in `css/` |
+| Colors, light and dark | the list at the top of `css/site.css` |
 | How a page works | the file with its name in `js/` |
 | Trade rules | `js/trade-rules.js` |
 | Lottery rules and who owns each 2027 pick | `js/lottery-rules.js` |

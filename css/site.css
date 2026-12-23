@@ -1,5 +1,20 @@
 /* Colors, fonts, page header and shared pieces */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f1a);--ink:light-dark(#2a0d28,#f6e9f0);--soft:light-dark(#6b5169,#c3abc0);--rule:light-dark(#e2d6e1,#432c41);--band:light-dark(#4a1746,#35102f);--wood:light-dark(#efd3a5,#4a3320);--wood2:light-dark(#e8c791,#543b26);--line:light-dark(#4a1746,#e9c58f);--hot:light-dark(#c32a10,#ff8a6b);--panel:light-dark(#f8f1f7,#291827)}
+/* Each color is light-dark(light mode, dark mode). Navy #002e5d and royal #0047ba are BYU's. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#000);          /* page */
+ --ink:light-dark(#000,#fff);         /* text */
+ --soft:light-dark(#4f5966,#a9b4c2);  /* quieter text and borders */
+ --rule:light-dark(#d5dae1,#2b3038);  /* thin dividers */
+ --panel:light-dark(#f2f4f7,#14171c); /* boxes and striped rows */
+ --band:light-dark(#002e5d,#0047ba);  /* accent: header, buttons, salary blocks. White text goes on it */
+ --line:light-dark(#002e5d,#5c93f5);  /* accent for lines and thin bars. Royal is too dim for these on black */
+ --over:light-dark(#0047ba,#9cc1ff);  /* past a salary line */
+ --onover:light-dark(#fff,#000);      /* text on top of --over */
+ --sel:light-dark(#dfe9f8,#002e5d);   /* rows past a line, picked items */
+ --chip:light-dark(#cfdff6,#a9c6f2);  /* option years in tables. --onchip is its text */
+ --onchip:#000;
+ --opt:light-dark(#8db0e2,#c9d3e0);   /* option years and other salaries in charts */
+ --hot:light-dark(#c8102e,#ff6b6b)}   /* warnings and errors only */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -7,15 +22,15 @@ h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weigh
 h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}h3{font-size:21px}
 .w{max-width:1240px;margin:auto;padding-inline:16px}
 a{color:inherit}button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--soft);background:var(--bg);border-radius:4px;padding:6px 12px}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.scroll{overflow-x:auto}.hot{color:var(--hot);font-weight:700}.note{color:var(--soft);font-size:14px;max-width:72ch}
+:focus-visible{outline:3px solid var(--over);outline-offset:2px}:is(header,.top,.vb,footer) :focus-visible{outline-color:#fff}
+.scroll{overflow-x:auto}.hot{color:var(--hot);font-weight:700}.over{color:var(--over);font-weight:700}.note{color:var(--soft);font-size:14px;max-width:72ch}
 [hidden]{display:none!important}
 table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font-weight:600;color:var(--soft);vertical-align:bottom}th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--rule)}.n{text-align:right}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--band);color:#fff}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:10px}
 nav b{font:800 22px "Sofia Sans Condensed","Arial Narrow",sans-serif;margin-right:auto}
-nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#efd3a5}
-#lang{max-width:130px}nav select{background:transparent;color:#fff;border-color:#b893b4;max-width:180px}nav option{color:#2a0d28;background:#fff}
-@media(max-width:640px){nav{gap:2px 16px}nav b{font-size:20px;flex:1 0 calc(100% - 160px)}nav a{order:1}#lang{margin-left:auto}nav #jump{order:2;width:100%;max-width:none;margin-bottom:6px}}
-main{padding-bottom:56px}.top{background:var(--band);color:#fff;padding-block:18px 28px}.top p{margin:10px 0 0;max-width:68ch;color:#ecdcea}
+nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#fff}
+#lang{max-width:130px}nav select{background:transparent;color:#fff;border-color:#ffffff8c;max-width:180px}nav option{color:var(--ink);background:var(--bg)}#theme{background:transparent;border-color:#ffffff8c;width:44px;padding:0;display:grid;place-items:center}#theme svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav :is(select,button):hover{border-color:#fff}
+@media(max-width:640px){nav{gap:2px 16px}nav b{font-size:20px;flex:1 0 calc(100% - 210px)}nav a{order:1}#lang{margin-left:auto}nav #jump{order:2;width:100%;max-width:none;margin-bottom:6px}}
+main{padding-bottom:56px}.top{background:var(--band);color:#fff;padding-block:18px 28px}.top p{margin:10px 0 0;max-width:68ch;color:#dbe6f7}

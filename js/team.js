@@ -14,7 +14,7 @@ function bar(t,ps,rest,M,inc){
 function excView(t){
  $('xc').hidden=past()||!RU;if($('xc').hidden)return;const x=Trade.excs(t.team,today(),RU);
  $('xt').innerHTML='<thead><tr><th>Exception<th class="n">Amount<th class="n">Can add now<th class="hx">Expires<th>Hard cap if used</tr></thead><tbody>'+x.map(e=>{const k=t.hard_cap&&e.cap?Math.min(t.hard_cap,e.cap):t.hard_cap||e.cap,u=Math.min(e.amt,k?L['a'+k]-t.apron_salary:1e9);
-  return `<tr><td>${esc(EXN(e))}<td class="n">${m(e.amt,2)}<td class="n ${u<.01?'hot':''}">${u<.01?'Nothing':m(u,2)}<td class="hx">${e.exp?day(e.exp):'End of the regular season'}<td>${e.cap==1?'First apron':e.cap==2?'Second apron':'None'}</tr>`}).join('')+(x.length?'':'<tr><td colspan="5">None right now.</tr>')+'</tbody>';
+  return `<tr><td>${esc(EXN(e))}<td class="n">${m(e.amt,2)}<td class="n ${u<.01?'none':''}">${u<.01?'Nothing':m(u,2)}<td class="hx">${e.exp?day(e.exp):'End of the regular season'}<td>${e.cap==1?'First apron':e.cap==2?'Second apron':'None'}</tr>`}).join('')+(x.length?'':'<tr><td colspan="5">None right now.</tr>')+'</tbody>';
 }
 function pastTeam(t){
  const ps=hist[S.yr].players.filter(p=>p.team==cur).sort((a,b)=>b.salary-a.salary),rest=t.tax_payroll-ps.reduce((s,p)=>s+p.salary,0),y=Object.keys(LS),nx=y[y.indexOf(S.yr)-1];
@@ -43,7 +43,7 @@ function team(){
  $('sheet').innerHTML=`<thead><tr><th>Player<th class="n">2026-27<th class="n">% of cap${ys.map(y=>`<th class="c">${y}-${String(y+1).slice(2)}`).join('')}</tr></thead><tbody>`+ps.map(p=>{const o=M.out.includes(p.player);return `<tr class="${o?'out':''}"><td>${p.status=='D'||at(p,2027).t=='LP'?`<span class="nm2" style="padding-left:32px">${pln(p.player)}</span>`:`<span class="nm2"><label><input type="checkbox" data-p="${esc(p.player)}" ${o?'':'checked'} aria-label="Keep ${esc(p.player)} on the roster"></label>${pln(p.player)}</span>`}<td class="n">${p.salary.toFixed(1)}<td class="n">${(p.salary/L.cap*100).toFixed(1)}%${ys.map(y=>cell(p,y)).join('')}</tr>`}).join('')+(Math.abs(rest)<.15?'':`<tr><td style="padding-left:32px">Everything else<td class="n">${(rest<0?'−':'')+Math.abs(rest).toFixed(1)}<td colspan="6"></tr>`)+`<tr><th>Tax payroll<th class="n">${t.tax_payroll.toFixed(1)}<th class="n">${(t.tax_payroll/L.cap*100).toFixed(1)}%<th colspan="5"></tr><tr class="tot"><th colspan="3">Committed${ys.map(y=>`<td class="c">${sum(y,0).toFixed(1)}`).join('')}</tr><tr class="tot"><th colspan="3">With options and non-guaranteed${ys.map(y=>`<td class="c">${sum(y,1).toFixed(1)}`).join('')}</tr></tbody>`;
  calc();
 }
-function gauges(t,d){$('ga').innerHTML=['tax','a1','a2'].map(k=>{const r=room(t,k)-d;return `<div class="g"><b class="${r<0?'hot':''}">${m(Math.abs(r))}</b>${r<0?'over':'under'} the ${k=='tax'?'luxury tax':LN[k].toLowerCase()}</div>`}).join('')}
+function gauges(t,d){$('ga').innerHTML=['tax','a1','a2'].map(k=>{const r=room(t,k)-d;return `<div class="g"><b class="${r<0?'over':''}">${m(Math.abs(r))}</b>${r<0?'over':'under'} the ${k=='tax'?'luxury tax':LN[k].toLowerCase()}</div>`}).join('')}
 function calc(){
  const t=teams.find(x=>x.team==cur),M=mvOf(),find=n=>players.find(p=>p.team+p.player==n);
  const o=players.filter(p=>p.team==cur&&M.out.includes(p.player)).reduce((s,p)=>s+p.salary,0),inc=M.inc.map(find).filter(Boolean),i=inc.reduce((s,p)=>s+p.salary,0),d=i-o;

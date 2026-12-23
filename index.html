@@ -3,6 +3,7 @@
 <title>NBA cap sheet</title>
 <meta name="description" content="Payrolls, contracts, exceptions, draft picks, free agents, a trade machine and a draft lottery simulator for all 30 NBA teams.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/league.css">
@@ -17,7 +18,8 @@
 </head><body>
 <header><nav class="w" aria-label="Site"><b>NBA cap sheet</b><a href="#league">League</a><a href="#players">Players</a><a href="#draft">Draft</a><a href="#rules">Rules</a><a href="#trade">Trades</a><a href="#freeagents">Free agents</a><a href="#transactions">Transactions</a>
 <select id="jump" aria-label="Open a team"><option value="">Open a team</option></select>
-<select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="sr">Srpski</option></select></nav></header>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="sr">Srpski</option></select>
+<button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></g><g id="sun" hidden><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span class="vh" id="todark">Switch to dark mode</span><span class="vh" id="tolight" hidden>Switch to light mode</span></button></nav></header>
 <main>
 <section id="v-league">
 <div class="top"><div class="w"><h1 id="lh">Loading payrolls</h1><p id="ls">2026-27 payrolls for all 30 teams.</p>
@@ -31,10 +33,10 @@
 
 <section id="v-team" hidden>
 <div class="top"><div class="w"><h1 id="tn"></h1><p id="ts"></p></div></div>
-<div style="background:var(--wood)"><div class="gauges w" id="ga" aria-live="polite"></div></div>
+<div style="background:var(--panel)"><div class="gauges w" id="ga" aria-live="polite"></div></div>
 <div class="w" id="pb"><h2>Payroll against the lines</h2><p id="pbt" style="margin:6px 0 0"></p><div class="sb" id="sb" role="img"></div><div class="sl" id="sl"></div><div class="key" id="key"></div></div>
 <div class="w two" id="two"><div><div class="ch"><h2>Contracts</h2><label>Season <select id="season2" data-season></select></label></div><div id="ntc"></div><div class="scroll"><table class="sheet" id="sheet"></table></div>
-<p class="note" id="tnote">Salaries in millions. Dark cells are signed seasons. Tan cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Future figures are projections, and extensions tied to the salary cap will change when each year's cap is set. “Committed” leaves out options, non-guaranteed seasons, free agents, draft picks and minimum roster charges.</p></div>
+<p class="note" id="tnote">Salaries in millions. Dark blue cells are signed seasons. Light blue cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Future figures are projections, and extensions tied to the salary cap will change when each year's cap is set. “Committed” leaves out options, non-guaranteed seasons, free agents, draft picks and minimum roster charges.</p></div>
 <aside><h2>Try a move</h2><p>Untick players to send them out, then add anyone from another team. Select a name for that player's page. The figures and the bar above update as you go.</p>
 <label for="add">Add a player</label><input id="add" autocomplete="off" placeholder="Player name"><div id="hits"></div><ul id="inc"></ul><p id="mv"></p><button id="reset">Reset roster</button>
 <p class="note">This is payroll math only. <a id="tolink" href="#trade">Check a full trade in the trade machine.</a></p></aside></div>
@@ -46,7 +48,7 @@
 <div class="top"><div class="w"><h1>Every listed contract</h1><p>Every season left on every current deal. Find a player, or pick a summer to see who can reach free agency or has an option to decide.</p></div></div>
 <div class="w"><div class="bar"><label>Search <input id="q" placeholder="Player or team"></label><label>Contract decision <select id="yr"><option value="">Any summer</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></label><span id="ct" aria-live="polite"></span></div>
 <div class="scroll"><table class="sheet all"><thead><tr><th>Player<th>Team<th class="n">2026-27<th class="c">2027-28<th class="c">2028-29<th class="c">2029-30<th class="c">2030-31<th class="c">2031-32<th class="n">Total</tr></thead><tbody id="pl"></tbody></table></div>
-<p class="note">Salaries in millions, through the last season of each deal. Dark cells are signed seasons. Tan cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Total adds this season and every season shown, options included. Future figures are projections.</p></div>
+<p class="note">Salaries in millions, through the last season of each deal. Dark blue cells are signed seasons. Light blue cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Total adds this season and every season shown, options included. Future figures are projections.</p></div>
 </section>
 
 <section id="v-draft" hidden>
@@ -124,7 +126,7 @@
 
 <section id="v-player" hidden>
 <div class="top"><div class="w"><h1 id="pn1"></h1><p id="pn2"></p><p id="pn4" style="margin-top:4px"></p></div></div>
-<div style="background:var(--wood)"><div class="pg w" id="pn3"></div></div>
+<div style="background:var(--panel)"><div class="pg w" id="pn3"></div></div>
 <div class="w"><div class="bx"><div><h2>Contract</h2><p id="pc0" style="margin:0 0 10px"></p><div class="scroll"><table id="pc1"></table></div><p class="note" id="pc2"></p></div>
 <div><h2>Contract details</h2><dl class="dl2" id="pd1"></dl><h2 style="margin-top:32px">Recent moves</h2><ul class="mvs" id="pm1"></ul></div></div>
 <div style="padding-top:36px"><h2>Season averages</h2><div class="scroll"><table class="st" id="ps1"></table></div></div>
@@ -134,6 +136,7 @@
 </section>
 </main>
 <footer><div class="w"><p>2026-27 payrolls, salaries, options and future seasons: <a href="https://jjnba.com/">JJNBA</a> by Jeremiah Thomas, updated December 23, 2026, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and reformatted here. The 2031-32 salaries are worked out from JJNBA's figures and reported contract totals. Draft picks: JJNBA, cross-checked with RealGM and trade reports. Trent penalty, cap lines and lottery rules: NBA. Standings as of December 22, 2026.</p><p>Past seasons: tax payrolls and bills from Sports Business Classroom (2025-26 as of March 6, 2026). Apron payrolls and hard caps from the NBA Economics dataset by jtran226 on GitHub. Player salaries from ESPN and Basketball Reference, through open GitHub datasets.</p><p><a href="https://www.nba.com/stats/draft/history">NBA.com</a> <span>is the source for each player's draft history and pre-draft team.</span> <span>Player stats come from ESPN box scores, through SportsDataverse.</span></p><p>Unofficial figures, rounded to $0.1M. Not affiliated with the NBA.</p></div></footer>
+<script src="js/theme.js"></script>
 <script src="js/lottery-rules.js"></script>
 <script src="js/trade-rules.js"></script>
 <script src="js/core.js"></script>
