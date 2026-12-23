@@ -1,4 +1,4 @@
-/* League page, and the site search box */
+/* League page, and the search box itself */
 .bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:18px}
 .seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0}.seg [aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
 .court{border-block:2px solid var(--line);padding-block:12px 18px}

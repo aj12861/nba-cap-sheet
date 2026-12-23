@@ -14,6 +14,7 @@
  --chip:light-dark(#cfdff6,#a9c6f2);  /* option years in tables. --onchip is its text */
  --onchip:#000;
  --opt:light-dark(#8db0e2,#c9d3e0);   /* option years and other salaries in charts */
+ --track:light-dark(#b9c2cd,#a9b4c2); /* empty part of the projected salary bars */
  --hot:light-dark(#c8102e,#ff6b6b)}   /* warnings and errors only */
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,8 +31,8 @@ table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;font
 header{background:var(--band);color:#fff}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:10px}
 nav b{font:800 22px "Sofia Sans Condensed","Arial Narrow",sans-serif;margin-right:auto}
-nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#fff}
+nav b a{padding:0!important;border:0!important}nav a{text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#fff}
 #lang{max-width:130px}nav select{background:transparent;color:#fff;border-color:#ffffff8c;max-width:180px}nav option{color:var(--ink);background:var(--bg)}#theme{background:transparent;border-color:#ffffff8c;width:44px;padding:0;display:grid;place-items:center}#theme svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav :is(select,button):hover{border-color:#fff}
-@media(min-width:641px) and (max-width:1289px){nav a{order:2}nav::after{content:"";order:1;flex-basis:100%}}
-@media(max-width:640px){nav{gap:2px 16px}nav b{font-size:20px;flex:1 0 calc(100% - 210px)}nav a{order:1}#lang{margin-left:auto}nav #jump{order:2;width:100%;max-width:none;margin-bottom:6px}}
+@media(min-width:641px) and (max-width:1289px){nav #jump{max-width:150px}nav a{order:2}nav::after{content:"";order:1;flex-basis:100%}}
+@media(max-width:640px){nav{gap:2px 16px}nav b{font-size:20px;flex:1 0 calc(100% - 210px)}nav a{order:1}#lang{margin-left:auto}nav #jump{order:2;flex:1 0 calc(100% - 60px);max-width:none;margin-bottom:6px}}
 main{padding-bottom:56px}.top{background:var(--band);color:#fff;padding-block:18px 28px}.top p{margin:10px 0 0;max-width:68ch;color:#dbe6f7}

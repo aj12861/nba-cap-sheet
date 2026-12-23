@@ -1,4 +1,4 @@
-// Site search, on the League page. Headings are read from the page, so they match in whichever language is showing.
+// Site search, on the home page and behind the search button in the top bar. Headings are read from the page, so they match in whichever language is showing.
 let go2=null,gi=-1,gres=[];
 const PG=[['players','salary contract list'],['draft','lottery standings odds mock prospects big board'],['rules','cba collective bargaining cap luxury tax apron exceptions mid-level'],['trade','trade machine checker'],['freeagents','free agency cap space bird rights'],['transactions','signings waivers extensions moves log two-way']];
 // Other names people type for a school.
@@ -28,7 +28,7 @@ function gsHide(){$('gr').hidden=true;$('gq').setAttribute('aria-expanded',false
 function gsPick(x){
  go2=x.to||null;if(x.pq){$('pq').value=x.pq;$('pp').value='';board();go2=$('pq').closest('.pb')}
  if(x.xq){$('xq').value=x.xq;$('xk').value=$('xm').value='';$('xq').dispatchEvent(new Event('input',{bubbles:true}))}
- $('gq').value='';gsHide();
+ $('gq').value='';gsHide();if($('gsd').open)$('gsd').close();
 }
 $('gq').oninput=gsShow;$('gq').onfocus=()=>{if($('gq').value.trim())gsShow();if(!PI)loadPI().then(()=>{if($('gq').value.trim()&&document.activeElement==$('gq'))gsShow()}).catch(()=>{})};
 $('gq').onkeydown=e=>{const n=gres.length;if(e.key=='Escape'){gsHide();return}if($('gr').hidden||!n)return;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();gi=(gi+(e.key=='ArrowDown'?1:n-1))%n;gsSel()}else if(e.key=='Enter'&&gi>=0){e.preventDefault();$('go'+gi).click()}};

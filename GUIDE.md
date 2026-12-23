@@ -60,6 +60,7 @@ Prospects, free agent estimates, the 2031-32 salaries, picks and cash inside log
 | Prospects | `data/prospects.csv` |
 | Player bonuses, ages, draft details, stats | `data/playerinfo.json`, one player per line |
 | Words on the page | `index.html` |
+| Home page | `index.html` for its words, `js/home.js` for its figures. The figures update themselves |
 | How a page looks | the file with its name in `css/` |
 | Colors, light and dark | the list at the top of `css/site.css` |
 | How a page works | the file with its name in `js/` |
@@ -144,7 +145,7 @@ A message to start with:
 This is the biggest job of the year, and worth planning for July. These all need new figures:
 
 - `js/core.js`: the current season, the cap, tax and apron lines, and the list of future seasons
-- `js/trade-rules.js`: the lines again, the trade deadline and the cash limit
+- `js/trade-rules.js`: the lines again, the trade deadline, the last day of the season and the cash limit
 - `js/freeagents.js` and `js/player.js`: projected caps for later seasons
 - `scripts/update-jjnba.mjs`: the season and column names
 - `js/lottery-rules.js`: who owns each pick, and which teams are limited on repeat high picks

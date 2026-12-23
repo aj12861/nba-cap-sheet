@@ -1,6 +1,6 @@
 // Trade rules from the 2023 CBA, with 2026-27 amounts in millions. No page code here, so it can be tested on its own.
 const Trade=(()=>{
- const CAP=164.961,A1=209.015,A2=221.686,EXP=9.096,CUSH=.25,CASH=8.495,DEADLINE='2027-02-11',NEAR=.02;
+ const CAP=164.961,A1=209.015,A2=221.686,EXP=9.096,CUSH=.25,CASH=8.495,DEADLINE='2027-02-11',LASTDAY='2027-04-11',NEAR=.02;
  const START=Date.UTC(2026,9,20),END=Date.UTC(2027,3,11),YS=[2027,2028,2029,2030,2031];
  const expanded=x=>Math.max(Math.min(2*x+CUSH,x+EXP),1.25*x+CUSH);
  const at=(p,y)=>{const[a,t='']=(p[`sal_${y%100}_${y%100+1}`]||'').split(':');return a=='U'||a=='R'||!a?{}:{a:+a,t}};
@@ -86,6 +86,6 @@ const Trade=(()=>{
    const n=players.filter(p=>p.team==t&&p.status=='A').length-out.length+inn.length;if(n>15)N.push(['many',n]);else if(n<14)N.push(['few',n]);
    res.push({team:t,out,ins,po,pi,co,ci,give,need:sum(ins,x=>x.s),before:T.apron_salary,after,diff,errors:E,notes:N,trig,tpe,how:s?[...s.bins,...(ins.some(x=>x.min)?[{k:'min'}]:[])]:[]})}
   return{late,ok:!late&&res.every(r=>!r.errors.length),teams:res}}
- return{check,excs,CUSH,expanded,isMin,kicker,poison,firsts,stepien,sure,DEADLINE,CASH};
+ return{check,excs,CUSH,expanded,isMin,kicker,poison,firsts,stepien,sure,DEADLINE,LASTDAY,CASH};
 })();
 if(typeof module!='undefined')module.exports=Trade;

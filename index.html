@@ -6,6 +6,7 @@
 <script>try{const t=localStorage.getItem('theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/league.css">
 <link rel="stylesheet" href="css/team.css">
 <link rel="stylesheet" href="css/draft.css">
@@ -16,14 +17,33 @@
 <link rel="stylesheet" href="css/player.css">
 <link rel="stylesheet" href="css/footer.css">
 </head><body>
-<header><nav class="w" aria-label="Site"><b>NBA cap sheet</b><a href="#league">League</a><a href="#players">Players</a><a href="#draft">Draft</a><a href="#rules">Rules</a><a href="#trade">Trades</a><a href="#freeagents">Free agents</a><a href="#transactions">Transactions</a>
+<header><nav class="w" aria-label="Site"><b><a href="#home">NBA cap sheet</a></b><a href="#league">League</a><a href="#players">Players</a><a href="#draft">Draft</a><a href="#rules">Rules</a><a href="#trade">Trades</a><a href="#freeagents">Free agents</a><a href="#transactions">Transactions</a>
+<button id="gsb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span class="vh">Search the whole site</span></button>
 <select id="jump" aria-label="Open a team"><option value="">Open a team</option></select>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="sr">Srpski</option></select>
 <button id="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></g><g id="sun" hidden><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span class="vh" id="todark">Switch to dark mode</span><span class="vh" id="tolight" hidden>Switch to light mode</span></button></nav></header>
+<dialog id="gsd" aria-label="Search the whole site"><button id="gsx">Close</button></dialog>
 <main>
-<section id="v-league">
-<div class="top"><div class="w"><h1 id="lh">Loading payrolls</h1><p id="ls">2026-27 payrolls for all 30 teams.</p>
-<div class="gs"><input id="gq" type="search" role="combobox" aria-expanded="false" aria-controls="gr" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Search the whole site" placeholder="Search players, teams, schools and rules"><div id="gr" role="listbox" aria-label="Search results" hidden></div></div></div></div>
+<section id="v-home">
+<div class="top"><div class="w"><h1>Every NBA team's payroll, contracts and draft picks</h1><p id="hs">Follow the salary cap, build trades that fit the rules and run the 2027 draft lottery. Contracts, transactions and standings are checked for changes every day.</p>
+<div class="gs"><input id="gq" type="search" role="combobox" aria-expanded="false" aria-controls="gr" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Search the whole site" placeholder="Search players, teams, schools and rules"><div id="gr" role="listbox" aria-label="Search results" hidden></div></div><div class="try" id="try"><span>Try</span><button>Victor Wembanyama</button><button>BYU</button><button>Second apron</button></div></div></div>
+<div class="w hs"><h2>What you can do here</h2><div class="hw">
+<a href="#league"><h3>League</h3><b id="hf-league"></b><span>Every team's payroll against the luxury tax and the aprons, back to 2023-24.</span></a>
+<a href="#players"><h3>Players</h3><b id="hf-players"></b><span>What every player is owed each season, with options, stats and his last 10 games.</span></a>
+<a href="#draft"><h3>Draft</h3><b id="hf-draft"></b><span>Run the lottery, rearrange the standings, and see the odds for every pick and the top 100 prospects.</span></a>
+<a href="#rules"><h3>Rules</h3><b id="hf-rules"></b><span>What each cap line takes away, how hard caps work, and which picks teams can trade.</span></a>
+<a href="#trade"><h3>Trades</h3><b id="hf-trade"></b><span>Build a deal for two to four teams and check it against the collective bargaining agreement.</span></a>
+<a href="#freeagents"><h3>Free agents</h3><b id="hf-fa"></b><span>Options, Bird rights, projected salaries and every team's cap space for 2027-28.</span></a>
+<a href="#transactions"><h3>Transactions</h3><b id="hf-tx"></b><span>Every trade, signing, extension and waiver we have, newest first.</span></a>
+</div></div>
+<div class="w hs"><h2>All 30 teams</h2><p style="margin:-4px 0 14px">Room under the first apron, in millions of dollars. Teams over the line are highlighted.</p><div class="ht" id="ht"></div></div>
+<div class="w hs h2c"><div><h2>Latest moves</h2><div class="hm" id="hm"></div><p><a href="#transactions">See all transactions</a></p></div>
+<div id="hkw"><h2>Key dates</h2><div class="hdl" id="hdl"><b id="hdn"></b><span id="hdd"></span></div><ul class="hk" id="hk"></ul></div></div>
+<div class="w"><p class="note" style="margin-top:32px"><span>Contracts, transactions and draft picks come from</span> <a href="https://jjnba.com/">JJNBA</a> <span id="hj"></span> <span id="hst"></span></p></div>
+</section>
+
+<section id="v-league" hidden>
+<div class="top"><div class="w"><h1 id="lh">Loading payrolls</h1><p id="ls">2026-27 payrolls for all 30 teams.</p></div></div>
 <div class="w bar"><span id="ml">Measure against</span><div class="seg" id="metric" role="group" aria-labelledby="ml"><button data-m="tax">Luxury tax</button><button data-m="a1">First apron</button><button data-m="a2">Second apron</button></div>
 <label>Sort by <select id="sort"><option value="pay">Payroll</option><option value="room">Least room</option><option value="bill">Tax bill</option><option value="name">Team name</option></select></label>
 <label>Season <select id="season" data-season></select></label></div>
@@ -152,6 +172,7 @@
 <script src="js/freeagents.js"></script>
 <script src="js/transactions.js"></script>
 <script src="js/trade.js"></script>
+<script src="js/home.js"></script>
 <script src="js/events.js"></script>
 <script src="js/lang.js"></script>
 </body></html>
