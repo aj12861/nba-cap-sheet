@@ -11,12 +11,13 @@ Before you start, go to your GitHub **Settings > Emails** and turn on **Keep my 
 5. **Watch it run.** Open the **Actions** tab. The job starts by itself and takes a minute or two. A green check means the site is live at `https://YOUR-USERNAME.github.io/nba-cap-sheet/`.
 6. **Test the update.** In **Actions**, open **Update and publish** and choose **Run workflow**. This runs the same update that will happen every day.
 
-From then on, the site updates its standings every morning, and publishes again whenever you change a file.
+From then on, the site updates its salaries, transactions and standings every morning, and publishes again whenever you change a file. `GUIDE.md` explains the daily report.
 
 ## If something goes wrong
 
 - **The job has a red X.** Open it and read the step that failed. Problems with the data are explained in plain words, with the file and line. The last working version of the site stays online.
 - **The Publish step failed.** Check step 3, then choose **Re-run all jobs**.
+- **"Report a failed update" has the red X.** The site is still online. One source couldn't be updated today, and the run's summary says which and why. If JJNBA answers with error 403, his site is blocking automated visits, so ask him to allow this one.
 - **"Save the changes" failed because permission was denied.** Go to **Settings > Actions > General > Workflow permissions**, choose **Read and write permissions** and run it again.
 - **The page shows "Payroll data did not load".** The `data` folder is missing or isn't at the top level.
 - **Updates come late.** GitHub runs scheduled jobs when it has room, so they can be hours late, mostly on new accounts.

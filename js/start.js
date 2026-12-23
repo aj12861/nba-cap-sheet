@@ -3,6 +3,7 @@ async function start(d){
  try{const g=async f=>{const r=await fetch(f);if(!r.ok)throw r.status;return csv(await r.text())};
   let ht,hp;[now,players,ht,hp]=await Promise.all(['teams','players','teams-history','players-history'].map(f=>g(`data/${f}.csv`)));
   picks=await fetch('data/picks.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  Lottery.moved=await fetch('data/picks-moved.json').then(r=>r.ok?r.json():null).catch(()=>null);
   RU=await fetch('data/trade.json').then(r=>r.ok?r.json():null).catch(()=>null);
   TX=await fetch('data/transactions.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
   FA=await g('data/freeagents.csv').catch(()=>[]);

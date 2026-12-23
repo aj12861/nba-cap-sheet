@@ -41,7 +41,7 @@ const Trade=(()=>{
    for(const g of splits(ag)){r=fit(ins,[...g,...al.map(o=>[o])].map(q=>({k:'exp',cap:expanded(sum(q,o=>o.s)),of:q})).concat(ext),eps);if(r)return{tier:1,bins:r}}}
   return room}
  // Firsts a team is sure to have in a given draft.
- const sure=t=>!/\b(if|unless|only|otherwise|right to swap)\b/.test(t.replace(/\(.*?\)/g,''));
+ const sure=t=>!/protected/i.test(t)&&!/\b(if|unless|only|otherwise|right to swap)\b/.test(t.replace(/\(.*?\)/g,''));
  const CONSEC=[2027,2028,2029,2030,2031,2032,2033];
  function firsts(team,picks){const o={};for(const p of picks)if(p.team==team&&+p.round==1)o[p.year]=(['own','swap','frozen'].includes(p.own)?1:0)+p.incoming.filter(sure).length;return o}
  // Pairs of drafts in a row where these picks could leave the team without a first. sel: [{from,to,year,round,sure,prot}]

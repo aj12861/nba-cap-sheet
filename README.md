@@ -9,7 +9,7 @@ The site is plain HTML, CSS and JavaScript, so there is nothing to build. To pre
 
 ## Sources
 
-- Current payrolls, salaries, options, picks and future seasons: [JJNBA](https://jjnba.com/) by Jeremiah Thomas, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and reformatted
+- Current payrolls, salaries, options, picks and future seasons: [JJNBA](https://jjnba.com/) by Jeremiah Thomas, updated daily, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and reformatted
 - Draft history: [NBA.com](https://www.nba.com/stats/draft/history)
 - Player stats and standings: ESPN box scores, through [SportsDataverse](https://www.sportsdataverse.org/)
 - Past seasons: Sports Business Classroom, the NBA Economics dataset by jtran226, ESPN and Basketball Reference

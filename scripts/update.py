@@ -273,7 +273,7 @@ def update_stats(rows, settings):
 def main():
     settings = json.loads((ROOT / 'settings.json').read_text(encoding='utf-8'))
     if not (settings['standings'] or settings['player_stats']):
-        return print('Both updates are switched off in settings.json.')
+        return print('Standings and player stats are switched off in settings.json.')
     rows = load_rows(settings, sys.argv[sys.argv.index('--file') + 1] if '--file' in sys.argv else None)
     if settings['standings']:
         update_standings(rows, settings)

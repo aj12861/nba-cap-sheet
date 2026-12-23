@@ -109,9 +109,13 @@ if len({(r, y) for _, r, y in seats}) * 30 != len(picks):
 for p in picks:
     if p['own'] not in ('own', 'swap', 'cond', 'frozen', 'gone', 'strip'):
         bad(f"data/picks.json: {p['team']} {p['year']} has an unknown \"own\" value, \"{p['own']}\".")
-load('data/trade.json'), load('data/playerinfo.json'), load('scripts/player_ids.json')
+for r, m in (load('data/picks-moved.json') or {}).items():
+    for t, rules in m.items():
+        if t not in T or any(len(x) != 3 or x[0] not in T for x in rules):
+            bad(f'data/picks-moved.json: round {r}, {t} isn\'t in the expected format.')
+load('data/trade.json'), load('data/playerinfo.json'), load('scripts/player_ids.json'), load('scripts/overrides.json')
 settings = load('settings.json') or {}
-for k in ('standings', 'player_stats'):
+for k in ('jjnba', 'standings', 'player_stats'):
     if not isinstance(settings.get(k), bool):
         bad(f'settings.json: {k} should be true or false.')
 

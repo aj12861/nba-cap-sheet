@@ -1,6 +1,7 @@
 {
+  "jjnba": true,
   "standings": true,
-  "player_stats": true,
+  "player_stats": false,
   "season": 2027,
   "skip_games": ["401909456"]
 }

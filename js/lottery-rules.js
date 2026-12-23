@@ -48,6 +48,8 @@ const Lottery=(()=>{
   const g=b2('HOU','IND','MIA','OKC');s[g[0]]='PHI';s[g[1]]='NOP';s[g[2]]='NYK';
   [a,b]=b2(g[3],'SAS');s[a]='SAS';s[b]='MIA';
   [a,b]=b2('NOP','POR');s[a]='CHA';s[b]=p2(b)>=56?'HOU':'POR';
+  // Picks that changed hands since these rules were written (data/picks-moved.json): [new owner, from, to].
+  const later=(r,x,p)=>{for(const t in api.moved?.[r]||{})x[t]=(api.moved[r][t].find(m=>p(t)>=m[1]&&p(t)<=m[2])||[t])[0]};later(1,o,pos);later(2,s,p2);
   return order.map((t,i)=>({pick:i+1,from:t,to:o[t]})).concat(two.map((t,i)=>({pick:i+31,from:t,to:s[t]})));
  }
  function odds(f,n=30000){
@@ -67,6 +69,7 @@ const Lottery=(()=>{
   const tot=slots.reduce((s,t)=>s+t.balls,0);
   return slots.map(t=>{const x=g[key(t)],pick=x.all.map(v=>v/x.n/n*100);pick[0]=t.balls/tot*100;return{balls:t.balls,group:t.group,pick}});
  }
- return{field,general,draw,projected,owners,odds};
+ const api={field,general,draw,projected,owners,odds,moved:null};
+ return api;
 })();
 if(typeof module!='undefined')module.exports=Lottery;

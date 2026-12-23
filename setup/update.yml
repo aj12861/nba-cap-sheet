@@ -28,19 +28,19 @@ jobs:
           ref: main
 
       - name: Update the data
+        id: update
         if: github.event_name != 'push'
-        run: python3 scripts/update.py
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash scripts/daily.sh
 
       - name: Check the data
         run: python3 scripts/check.py
 
       - name: Save the changes
         if: github.event_name != 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html data scripts/player_ids.json
-          git diff --cached --quiet || (git commit -m "Daily update" && git pull --rebase && git push)
+        run: git pull -q --rebase && git push -q
 
       - name: Collect the site
         run: |
@@ -52,3 +52,9 @@ jobs:
       - name: Publish
         id: deploy
         uses: actions/deploy-pages@v5
+
+      - name: Report a failed update
+        if: steps.update.outputs.failed == '1'
+        run: |
+          echo "The site was published, but one of today's updates didn't work. See the summary of this run."
+          exit 1
