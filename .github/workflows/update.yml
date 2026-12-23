@@ -46,6 +46,10 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html css js lang data fonts _site/
+          # Adds a version to the design files' links, so browsers fetch new copies as soon as one changes
+          v=$(cat css/* js/* lang/* | sha256sum | cut -c1-8)
+          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+)\"#\1=\"\2?v=$v\"#g" _site/index.html
+          grep -q "js/lang.js?v=$v" _site/index.html
 
       - uses: actions/upload-pages-artifact@v5
 
