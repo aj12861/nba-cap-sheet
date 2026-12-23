@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NBA cap sheet</title>
+<meta name="description" content="Payrolls, contracts, exceptions, draft picks, free agents, a trade machine and a draft lottery simulator for all 30 NBA teams.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/league.css">
+<link rel="stylesheet" href="css/team.css">
+<link rel="stylesheet" href="css/draft.css">
+<link rel="stylesheet" href="css/rules.css">
+<link rel="stylesheet" href="css/trade.css">
+<link rel="stylesheet" href="css/freeagents.css">
+<link rel="stylesheet" href="css/transactions.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/footer.css">
+</head><body>
+<header><nav class="w" aria-label="Site"><b>NBA cap sheet</b><a href="#league">League</a><a href="#players">Players</a><a href="#draft">Draft</a><a href="#rules">Rules</a><a href="#trade">Trades</a><a href="#freeagents">Free agents</a><a href="#transactions">Transactions</a>
+<select id="jump" aria-label="Open a team"><option value="">Open a team</option></select>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="sr">Srpski</option></select></nav></header>
+<main>
+<section id="v-league">
+<div class="top"><div class="w"><h1 id="lh">Loading payrolls</h1><p id="ls">2026-27 payrolls for all 30 teams.</p>
+<div class="gs"><input id="gq" type="search" role="combobox" aria-expanded="false" aria-controls="gr" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Search the whole site" placeholder="Search players, teams, schools and rules"><div id="gr" role="listbox" aria-label="Search results" hidden></div></div></div></div>
+<div class="w bar"><span id="ml">Measure against</span><div class="seg" id="metric" role="group" aria-labelledby="ml"><button data-m="tax">Luxury tax</button><button data-m="a1">First apron</button><button data-m="a2">Second apron</button></div>
+<label>Sort by <select id="sort"><option value="pay">Payroll</option><option value="room">Least room</option><option value="bill">Tax bill</option><option value="name">Team name</option></select></label>
+<label>Season <select id="season" data-season></select></label></div>
+<div class="court"><div class="w"><div class="row hd" id="hd"></div><div id="board"></div></div></div>
+<div class="w"><p class="note"><span id="nt"></span> Tax payroll and apron payroll are counted slightly differently, so a team's figure shifts when you switch lines. Open a team for its full sheet.</p></div>
+</section>
+
+<section id="v-team" hidden>
+<div class="top"><div class="w"><h1 id="tn"></h1><p id="ts"></p></div></div>
+<div style="background:var(--wood)"><div class="gauges w" id="ga" aria-live="polite"></div></div>
+<div class="w" id="pb"><h2>Payroll against the lines</h2><p id="pbt" style="margin:6px 0 0"></p><div class="sb" id="sb" role="img"></div><div class="sl" id="sl"></div><div class="key" id="key"></div></div>
+<div class="w two" id="two"><div><div class="ch"><h2>Contracts</h2><label>Season <select id="season2" data-season></select></label></div><div id="ntc"></div><div class="scroll"><table class="sheet" id="sheet"></table></div>
+<p class="note" id="tnote">Salaries in millions. Dark cells are signed seasons. Tan cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Future figures are projections, and extensions tied to the salary cap will change when each year's cap is set. “Committed” leaves out options, non-guaranteed seasons, free agents, draft picks and minimum roster charges.</p></div>
+<aside><h2>Try a move</h2><p>Untick players to send them out, then add anyone from another team. Select a name for that player's page. The figures and the bar above update as you go.</p>
+<label for="add">Add a player</label><input id="add" autocomplete="off" placeholder="Player name"><div id="hits"></div><ul id="inc"></ul><p id="mv"></p><button id="reset">Reset roster</button>
+<p class="note">This is payroll math only. <a id="tolink" href="#trade">Check a full trade in the trade machine.</a></p></aside></div>
+<div class="w" id="xc"><h2>Exceptions</h2><table id="xt"></table><p class="note">“Can add now” is how much salary each exception could bring in on its own before the team hits a hard cap. A trade exception works only for trades and waiver claims, and it can't be combined with another exception or with a player's salary. Signing a player with up to $6.064M of the mid-level sets the hard cap at the second apron instead of the first. Every team can also add players on minimum deals.</p></div>
+<div class="w" id="pk"><h2>First-round picks</h2><div class="pt" id="pt"></div><h2 style="margin-top:34px">Second-round picks</h2><div class="pt" id="pt2"></div><p class="note" id="pn"></p></div>
+</section>
+
+<section id="v-players" hidden>
+<div class="top"><div class="w"><h1>Every listed contract</h1><p>Every season left on every current deal. Find a player, or pick a summer to see who can reach free agency or has an option to decide.</p></div></div>
+<div class="w"><div class="bar"><label>Search <input id="q" placeholder="Player or team"></label><label>Contract decision <select id="yr"><option value="">Any summer</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></label><span id="ct" aria-live="polite"></span></div>
+<div class="scroll"><table class="sheet all"><thead><tr><th>Player<th>Team<th class="n">2026-27<th class="c">2027-28<th class="c">2028-29<th class="c">2029-30<th class="c">2030-31<th class="c">2031-32<th class="n">Total</tr></thead><tbody id="pl"></tbody></table></div>
+<p class="note">Salaries in millions, through the last season of each deal. Dark cells are signed seasons. Tan cells are option years or seasons that aren't guaranteed. Outlined cells are free agency (UFA is unrestricted, RFA is restricted) or money owed to waived players. Total adds this season and every season shown, options included. Future figures are projections.</p></div>
+</section>
+
+<section id="v-draft" hidden>
+<div class="top"><div class="w"><h1 id="dh">2027 draft order</h1><p id="ds">Projected from the current NBA standings.</p></div></div>
+<div class="court"><div class="w"><div class="sim"><button class="go" id="run">Run the lottery</button><button id="unrun">Show projected order</button><span id="dm" aria-live="polite"></span></div>
+<div class="dl"><div id="stw"><div class="sth"><h2>Standings</h2><div class="seg" id="stm" role="group" aria-label="Standings view"><button data-v="c" aria-pressed="true">By conference</button><button data-v="l" aria-pressed="false">Whole league</button></div></div>
+<div class="sts" id="std"></div><p id="sth">Drag a team to a new spot, or use the arrow keys on its handle. It takes over the record that goes with that spot. The last column is its lottery slot. Show projected order brings back the real standings.</p></div>
+<div id="lot"></div></div></div></div><div id="gh" hidden></div>
+<div class="w" style="padding-top:36px"><h2>Odds for every pick</h2><p id="op" style="max-width:75ch;margin:8px 0 14px"></p><div class="scroll"><table id="ot"></table></div></div>
+<div class="w"><p class="note">The odds come from 30,000 simulated drawings. All odds treat the standings shown above as final and assume each No. 8 seed loses the 7-8 play-in game. The projected order lists teams with the most lottery balls first, then the worse record. Washington can't win No. 1 this year and Utah can't pick in the top five, because of rules on repeat high picks. The bottom three teams can't fall past No. 12.</p>
+<div class="rs" id="rest"></div>
+<p class="note" id="dn"></p>
+<div style="padding-top:40px"><h2>Rules for trading draft picks</h2>
+<div class="lv"><h3>Seven years out</h3><p>Teams can trade picks only in the next seven drafts. Right now that means 2027 through 2033. The 2034 picks open up once the 2027 draft is over.</p></div>
+<div class="lv"><h3>The Stepien rule</h3><div><p>A team can't make a trade that could leave it without a first-round pick in two future drafts in a row. It's named for Ted Stepien, the Cavaliers owner who traded away first after first in the early 1980s.</p><ul style="margin-top:8px"><li>If a team has traded its 2029 first, it can't also trade its 2028 or 2030 first, unless it has another team's first in one of the two years</li><li>Any team's pick counts, not only its own</li><li>Protected picks count as gone if there's any chance they'll be sent, so one protected pick can tie up several years</li><li>Swaps are allowed, because the team still ends up with a first</li><li>The rule looks only at future drafts and doesn't cover second-rounders</li></ul></div></div>
+<div class="lv"><h3>Frozen picks</h3><div><p>A team that finishes a regular season over the second apron has its own first-rounder seven drafts later frozen. It can't trade that pick, protect it in a deal or use it in a swap.</p><ul style="margin-top:8px"><li><strong>It thaws</strong> if the team finishes under the second apron in three of the next four seasons</li><li><strong>It drops to No. 30</strong> if the team finishes over in two of those four seasons</li></ul><p class="hcl" id="fz"></p></div></div>
+<div class="lv"><h3>Limits on protections</h3><p>Starting with the new lottery, teams can't put top-12, top-13, top-14 or top-15 protection on a pick they trade. Deals made before the change keep their old protections, such as Miami's 2027 first to Charlotte.</p></div>
+<div class="lv"><h3>Repeat high picks</h3><p>A team's own pick can't be No. 1 two years in a row, or top five three years in a row. This follows the original team's pick even after a trade. Memphis is set to get the best of three picks, one of them Utah's, but Utah's can't land in the top five this year.</p></div>
+<div class="lv"><h3>Forfeited picks</h3><p>The NBA can take picks away for breaking salary cap rules. The Clippers lost five firsts, 2029 through 2033, and the Bucks lost their own in 2031 and 2032.</p></div>
+</div>
+<div class="pb"><h2>Top 100 prospects</h2><p style="max-width:70ch;margin:8px 0 0">One consensus ranking, averaged from seven scouting boards. The range shows how much the experts disagree.</p>
+<div class="bar"><label>Search <input id="pq" placeholder="Player or school"></label><label>Position <select id="pp"><option value="">All positions</option><option value="PG">Point guard</option><option value="SG">Shooting guard</option><option value="SF">Small forward</option><option value="PF">Power forward</option><option value="C">Center</option></select></label><span id="pc" aria-live="polite"></span></div>
+<table><thead><tr><th class="n" style="width:44px">No.<th style="padding-left:14px">Player<th>Pos<th>School or club<th class="hx">Height<th class="n">Range<th class="n hx">Boards</tr></thead><tbody id="pt3"></tbody></table>
+<p class="note">Boards used: <a href="https://www.espn.com/nba/story/_/id/50379717/2027-nba-draft-rankings-top-100-prospects">ESPN</a> (Jeremy Woo, December 17), <a href="https://www.nbadraft.net/ranking/bigboard/">NBADraft.net</a> (December 1), <a href="https://nbadraftroom.com/2027-nba-draft-big-board-3-0">NBA Draft Room</a> (December 21), <a href="https://www.tankathon.com/big-board">Tankathon</a> (mid-December), <a href="https://www.cbssports.com/nba/news/nba-mock-draft-2027-tyran-stokes-quentin-coleman-caleb-holt/">CBS Sports mock draft</a> (Adam Finkelstein, December 18), <a href="https://www.nbcsports.com/fantasy/basketball/news/dynasty-basketball-stock-watch-cooper-flagg-continues-to-soar-early-2027-nba-draft-big-board">NBC Sports</a> (Brian Taylor, December 22) and <a href="https://sports.yahoo.com/articles/2027-nba-draft-big-board-173944256.html">FanSided</a> (Christopher Kline, November 4). The boards rank between 30 and 100 players. A player missing from a board counts as one spot below its last pick, so the bottom of this list rests on fewer opinions.</p></div>
+</div></section>
+
+<section id="v-rules" hidden>
+<div class="top"><div class="w"><h1>Each line takes away more tools</h1><p>The NBA has a soft cap, so teams can go over it. What they lose depends on which line they cross. These are the 2026-27 amounts.</p></div></div>
+<div class="w">
+<div class="lv"><h3>Minimum payroll<b>$148.465M</b></h3><p>Teams are expected to spend at least this much. Those that don't give up part of their share of tax money.</p></div>
+<div class="lv"><h3>Salary cap<b>$164.961M</b></h3><p>Teams under it can sign free agents into their space. Teams over it need an exception, such as Bird rights, the mid-level or a minimum contract.</p></div>
+<div class="lv"><h3>Luxury tax<b>$200.428M</b></h3><p>Teams over this line pay a tax for each dollar above it. The rate climbs with the amount, and climbs faster for repeat payers. The bill depends on payroll at the end of the regular season, so teams can still duck under.</p></div>
+<div class="lv"><h3>First apron<b>$209.015M</b></h3><ul><li>Can't acquire a player by sign-and-trade</li><li>Can't use the bi-annual exception, or more than the taxpayer part of the mid-level</li><li>Can't take back more salary than they send in a trade</li><li>Can't sign bought-out players whose old salary was above the full mid-level</li></ul></div>
+<div class="lv"><h3>Second apron<b>$221.686M</b></h3><ul><li>Can't use the taxpayer mid-level ($6.064M)</li><li>Can't combine players' salaries in a trade</li><li>Can't send cash in a trade</li><li>First-round pick seven years out can be frozen</li></ul></div>
+<h2 style="padding-top:36px">How a team gets hard-capped</h2>
+<p style="max-width:70ch;margin:8px 0 0">No team starts the season with a hard cap. A team sets one on itself by using certain tools. From then until June 30, its apron payroll can't go over that line for any reason, not even to sign a minimum player. Cutting payroll later doesn't lift it.</p>
+<div class="lv"><h3>Capped at the first apron<b>$209.015M</b></h3><div><ul><li><strong>Sign-and-trade:</strong> acquiring a player whose old team signs him and trades him in one move</li><li><strong>Full mid-level exception:</strong> spending more than $6.064M of it, giving a deal longer than two years with it, or using any of it to trade for or claim a player</li><li><strong>Bi-annual exception:</strong> using any of it ($5.477M this season)</li><li><strong>Taking back extra salary:</strong> bringing in more money than the team sends out in a trade, while over the cap</li><li><strong>An old trade exception:</strong> using one created in an earlier season</li><li><strong>A big-salary buyout:</strong> signing a player waived during this season who was earning more than $15.044M</li></ul><p class="hcl" id="hc1"></p></div></div>
+<div class="lv"><h3>Capped at the second apron<b>$221.686M</b></h3><div><ul><li><strong>Taxpayer mid-level:</strong> signing a player with any part of the mid-level, up to $6.064M</li><li><strong>Combining salaries:</strong> adding two or more players' salaries together to match a bigger one in a trade</li><li><strong>Sending cash</strong> in a trade</li><li><strong>Signing and trading away its own player,</strong> then using his salary to bring someone back</li></ul><p class="hcl" id="hc2"></p></div></div>
+<div class="lv"><h3>Already over the line?</h3><p>A team above an apron can use one of that line's tools only if the same move brings it back under. If a team triggers both caps, the lower one applies.</p></div>
+<div class="lv"><h3>No hard cap</h3><p class="hcl" id="hc0"></p></div>
+</div></div></section>
+
+<section id="v-trade" hidden>
+<div class="top"><div class="w"><h1>Trade machine</h1><p>Pick two to four teams, then tick the players and picks that move. Every deal is checked against the 2023 collective bargaining agreement with 2026-27 amounts.</p></div></div>
+<div class="w"><div class="bar"><label>Trade date <input type="date" id="td"></label><button id="tadd">Add a team</button><button id="tclr">Clear trade</button></div>
+<div class="tg" id="tg"></div></div>
+<div class="vb"><div class="w"><b id="vt" aria-live="polite"></b><button id="vgo">See the details</button></div></div>
+<div class="w"><div id="rs" class="tg"></div>
+<div style="padding-top:36px"><h2>How the check works</h2>
+<div class="lv"><h3>Matching salaries</h3><div><p>A team that finishes under the first apron can take back more than it sends:</p><ul style="margin-top:8px"><li>Sending up to $8.8M: double that, plus $250,000</li><li>Sending $8.8M to $35.4M: that amount plus $9.096M</li><li>Sending more than $35.4M: 125% of it, plus $250,000</li></ul><p style="margin-top:8px">A team that finishes over the first apron can take back only what it sends. Over the second apron, it also can't combine salaries or send cash.</p></div></div>
+<div class="lv"><h3>Other ways to fit a player</h3><p>The check also tries each team's trade exceptions, its mid-level, room and bi-annual exceptions, cap room, and the minimum-salary exception for deals of up to two seasons. It uses the option that restricts the team least, unless you choose one yourself under “Coming in”.</p></div>
+<div class="lv"><h3>What it can't check</h3><ul><li>Salaries are rounded to $10,000, so very close deals need exact figures</li><li>Trade bonuses are estimates, and a player can agree to give his up</li><li>A contract that isn't fully guaranteed until January 10 may count for less when it's sent</li><li>Physicals, pick protections already in place and any side agreements between teams</li></ul></div>
+<p class="note">Trade exceptions and most player restrictions come from JJNBA, as of December 21, 2026. Offer-sheet limits and four later dates (Donovan Mitchell, Jaden McDaniels, Pelle Larsson and Drew Peterson) come from ESPN. Cash limits come from Hoops Rumors.</p></div></div>
+</section>
+
+<section id="v-fa" hidden>
+<div class="top"><div class="w"><h1 id="fh">2027 free agents</h1><p>Everyone on a standard contract who could be available next summer, including players with options and deals that aren't fully guaranteed.</p></div></div>
+<div class="w"><div class="bar"><label>Search <input id="fq" placeholder="Player or team"></label><label>Type <select id="fs"><option value="">All types</option><option value="UFA">Unrestricted</option><option value="RFA">Restricted</option><option value="PO">Player option</option><option value="TO">Team option</option><option value="MO">Mutual option</option><option value="NG">Not guaranteed</option></select></label><label>Position <select id="fp"><option value="">All positions</option><option value="PG">Point guard</option><option value="SG">Shooting guard</option><option value="SF">Small forward</option><option value="PF">Power forward</option><option value="C">Center</option></select></label><label>Bird rights <select id="fb"><option value="">All</option><option>Bird</option><option>Early Bird</option><option>Non-Bird</option></select></label><button id="fgo">Go to cap space by team</button><span id="fc" aria-live="polite"></span></div>
+<table id="fat"><thead><tr><th>Player<th class="n hx">2026-27<th style="padding-left:20px">Status<th>Bird rights<th>Projected salary</tr></thead><tbody id="fl"></tbody></table>
+<p class="note">Projected salary is the first season of a new deal, in millions. These ranges are this site's own estimates, based on this season's stats, age, salary and recent deals for similar players. “Likely” compares an option with that range. Two-way players aren't listed. Players on options or non-guaranteed deals reach the market only if that season is declined or they're waived.</p>
+<div style="padding-top:20px"><h2>What Bird rights mean</h2>
+<div class="lv"><h3>Bird</h3><p>Three seasons without changing teams as a free agent. His team can go over the cap to pay him up to his maximum salary. Rights move with a player in a trade.</p></div>
+<div class="lv"><h3>Early Bird</h3><p>Two seasons. His team can go over the cap to offer up to 175% of his last salary or about the league's average salary, whichever is more, for at least two seasons.</p></div>
+<div class="lv"><h3>Non-Bird</h3><p>One season. His team can go over the cap to offer up to 120% of his last salary, or 120% of the minimum. To pay more, it needs cap space or an exception.</p></div></div></div>
+<div class="court" style="margin-top:44px;padding-top:28px" id="fcs"><div class="w"><h2>Projected cap space for 2027-28</h2><p id="csp" style="max-width:75ch;margin:8px 0 14px"></p><div id="csl"></div></div></div>
+<div class="w"><p class="note">The dot is the projection, which uses the “Likely” calls above. The line runs from the space left if every option is picked up and every non-guaranteed deal is kept to the space left if none are. Each open spot below 12 players counts as $1.45M. All of a team's own free agents are assumed gone, so re-signing anyone cuts into this. First-round picks in the 2027 draft aren't counted and would lower it a little.</p><p class="note">Projected 2027-28 lines: cap $176M and luxury tax $213M, from the NBA's September forecast. The aprons, at about $223M and $236.5M, assume they grow with the cap. Mid-level amounts are Spotrac's projections. Contracts and options come from JJNBA, and stats from Basketball Reference. Bird rights are worked out from each player's signings in 2025 and 2026.</p></div>
+</section>
+
+<section id="v-tx" hidden>
+<div class="top"><div class="w"><h1>Transactions</h1><p id="xh"></p></div></div>
+<div class="w"><div class="bar"><label>Search <input id="xq" placeholder="Player or team"></label><label>Type <select id="xk"><option value="">All types</option><option value="trade">Trades</option><option value="sign">Signings</option><option value="ext">Extensions</option><option value="two">Two-way deals</option><option value="waive">Waivers</option></select></label><label>Team <select id="xm"><option value="">All teams</option></select></label><span id="xn" aria-live="polite"></span></div>
+<div id="xl"></div><p style="text-align:center"><button id="xx">Show more</button></p>
+<p class="note">Moves from September 3 on come from JJNBA, updated December 21, 2026. Earlier signings are dated when the deal was reported, which can be a few days before it became official, and come from Stocks &amp; Buckets. Picks, cash and extension terms come from Hoops Rumors. Some minor summer moves may be missing. Contract totals are rounded, and detailed pick conditions are shortened.</p></div>
+</section>
+
+<section id="v-player" hidden>
+<div class="top"><div class="w"><h1 id="pn1"></h1><p id="pn2"></p><p id="pn4" style="margin-top:4px"></p></div></div>
+<div style="background:var(--wood)"><div class="pg w" id="pn3"></div></div>
+<div class="w"><div class="bx"><div><h2>Contract</h2><p id="pc0" style="margin:0 0 10px"></p><div class="scroll"><table id="pc1"></table></div><p class="note" id="pc2"></p></div>
+<div><h2>Contract details</h2><dl class="dl2" id="pd1"></dl><h2 style="margin-top:32px">Recent moves</h2><ul class="mvs" id="pm1"></ul></div></div>
+<div style="padding-top:36px"><h2>Season averages</h2><div class="scroll"><table class="st" id="ps1"></table></div></div>
+<div style="padding-top:36px"><h2>Advanced stats</h2><div class="scroll"><table class="st" id="ps2"></table></div><p class="note">PER rates overall production per minute, with 15 as the league average. TS% and eFG% are shooting percentages that account for threes, and TS% also counts free throws. USG% is the share of team plays a player finishes while on the court. AST%, REB%, STL% and BLK% are the share of chances he turns into each stat, and TOV% is turnovers per 100 plays. 3PA rate and FT rate compare threes and free throws with all shot attempts. +/- per 100 is his team's scoring margin per 100 possessions with him playing.</p></div>
+<div style="padding-top:36px"><h2>Last 10 games</h2><div class="scroll"><table class="st" id="ps3"></table></div></div>
+<p class="note" id="ps4"></p></div>
+</section>
+</main>
+<footer><div class="w"><p>2026-27 payrolls, salaries, options and future seasons: <a href="https://jjnba.com/">JJNBA</a> by Jeremiah Thomas, updated December 21, 2026, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and reformatted here. The 2031-32 salaries are worked out from JJNBA's figures and reported contract totals. Draft picks: JJNBA, cross-checked with RealGM and trade reports. Trent penalty, cap lines and lottery rules: NBA. Standings as of December 21, 2026.</p><p>Past seasons: tax payrolls and bills from Sports Business Classroom (2025-26 as of March 6, 2026). Apron payrolls and hard caps from the NBA Economics dataset by jtran226 on GitHub. Player salaries from ESPN and Basketball Reference, through open GitHub datasets.</p><p><a href="https://www.nba.com/stats/draft/history">NBA.com</a> <span>is the source for each player's draft history and pre-draft team.</span> <span>Player stats come from ESPN box scores, through SportsDataverse.</span></p><p>Unofficial figures, rounded to $0.1M. Not affiliated with the NBA.</p></div></footer>
+<script src="js/lottery-rules.js"></script>
+<script src="js/trade-rules.js"></script>
+<script src="js/core.js"></script>
+<script src="js/league.js"></script>
+<script src="js/team.js"></script>
+<script src="js/players.js"></script>
+<script src="js/search.js"></script>
+<script src="js/router.js"></script>
+<script src="js/draft.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/start.js"></script>
+<script src="js/player.js"></script>
+<script src="js/freeagents.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/trade.js"></script>
+<script src="js/events.js"></script>
+<script src="js/lang.js"></script>
+</body></html>

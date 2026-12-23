@@ -1,0 +1,603 @@
+{
+ "asOf": "2026-12-21",
+ "until": {
+  "Neemias Queta": "2027-01-06",
+  "Austin Reaves": "2027-01-15",
+  "Ayo Dosunmu": "2027-01-15",
+  "Coby White": "2027-01-15",
+  "Collin Gillespie": "2027-01-15",
+  "Jalen Duren": "2027-01-15",
+  "Jaylen Clark": "2027-01-15",
+  "Jordan Goodwin": "2027-01-15",
+  "Jordan Miller": "2027-01-15",
+  "Landry Shamet": "2027-01-15",
+  "Mark Williams": "2027-01-15",
+  "Spencer Jones": "2027-01-15",
+  "Tari Eason": "2027-01-15",
+  "Naji Marshall": "2027-02-02",
+  "Dillon Brooks": "2027-02-08",
+  "Gabe Vincent": "2027-02-23",
+  "Kevin Porter Jr.": "2027-02-25",
+  "Cam Thomas": "2027-03-02",
+  "Saddiq Bey": "2027-03-17",
+  "Blake Wesley": "2027-03-20",
+  "Stephen Curry": "2027-03-25",
+  "Payton Pritchard": "2027-04-16",
+  "Oso Ighodaro": "2027-04-19",
+  "Donovan Mitchell": "2027-01-08",
+  "Jaden McDaniels": "2027-04-19",
+  "Pelle Larsson": "2027-03-22",
+  "Drew Peterson": "2027-03-11"
+ },
+ "alone": {
+  "Aaron Gordon": "2027-02-17",
+  "Derrick Jones Jr.": "2027-02-17",
+  "Kris Dunn": "2027-02-17",
+  "Rui Hachimura": "2027-02-17",
+  "Zeke Nnaji": "2027-02-17",
+  "Jordan Poole": "2027-02-11",
+  "Trey Murphy III": "2027-02-11",
+  "Jalen Green": "2027-02-03",
+  "Michael Porter Jr.": "2027-02-11",
+  "Terance Mann": "2027-02-11",
+  "Nique Clifford": "2027-01-08",
+  "Dejounte Murray": "2027-02-03"
+ },
+ "veto": [
+  "Thomas Bryant",
+  "Moussa Cisse",
+  "Javonte Green",
+  "Al Horford",
+  "De'Anthony Melton",
+  "Gary Payton II",
+  "Bradley Beal",
+  "Simone Fontecchio",
+  "Kenrich Williams",
+  "Jonathan Isaac",
+  "Spencer Jones",
+  "Daeqwon Plowden"
+ ],
+ "ntc": [
+  "Damian Lillard"
+ ],
+ "sheet": {
+  "Spencer Jones": "OKC",
+  "Moussa Cisse": "NYK"
+ },
+ "banned": [
+  "Gary Trent Jr."
+ ],
+ "poison": [
+  "Cason Wallace",
+  "Victor Wembanyama",
+  "Keyonte George",
+  "Brandon Miller",
+  "Ausar Thompson",
+  "Amen Thompson",
+  "Brandin Podziemski"
+ ],
+ "kick": {
+  "Devin Booker": [
+   10.0,
+   57.736
+  ],
+  "Karl-Anthony Towns": [
+   10.0,
+   57.736
+  ],
+  "Anthony Edwards": [
+   15.0,
+   49.488
+  ],
+  "Tyrese Haliburton": [
+   15.0,
+   49.488
+  ],
+  "OG Anunoby": [
+   15.0,
+   49.488
+  ],
+  "Shai Gilgeous-Alexander": [
+   15.0,
+   49.488
+  ],
+  "Kyrie Irving": [
+   15.0,
+   57.736
+  ],
+  "Jalen Brunson": [
+   15.0,
+   49.488
+  ],
+  "Rudy Gobert": [
+   7.5,
+   57.736
+  ],
+  "Mikal Bridges": [
+   5.69,
+   49.488
+  ],
+  "James Harden": [
+   15.0,
+   57.736
+  ],
+  "Derrick White": [
+   15.0,
+   49.488
+  ],
+  "Walker Kessler": [
+   15.0,
+   49.488
+  ],
+  "Draymond Green": [
+   15.0,
+   57.736
+  ],
+  "Myles Turner": [
+   15.0,
+   57.736
+  ],
+  "Isaiah Hartenstein": [
+   15.0,
+   49.488
+  ],
+  "C.J. McCollum": [
+   7.5,
+   57.736
+  ],
+  "Peyton Watson": [
+   7.5,
+   49.488
+  ],
+  "Daniel Gafford": [
+   5.0,
+   49.488
+  ],
+  "Nickeil Alexander-Walker": [
+   7.5,
+   49.488
+  ],
+  "Tari Eason": [
+   10.0,
+   49.488
+  ],
+  "Naji Marshall": [
+   5.0,
+   49.488
+  ],
+  "Ty Jerome": [
+   15.0,
+   49.488
+  ],
+  "Clint Capela": [
+   5.0,
+   57.736
+  ],
+  "Al Horford": [
+   15.0,
+   57.736
+  ],
+  "Bradley Beal": [
+   15.0,
+   57.736
+  ],
+  "Klay Thompson": [
+   15.0,
+   57.736
+  ],
+  "Jordan Miller": [
+   3.0,
+   49.488
+  ],
+  "LeBron James": [
+   15.0,
+   57.736
+  ]
+ },
+ "tpe": {
+  "CHA": [
+   {
+    "from": "LaMelo Ball",
+    "amt": 40.77052,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Buddy Hield",
+    "amt": 9.658536,
+    "exp": "2027-09-26"
+   },
+   {
+    "from": "Collin Sexton",
+    "amt": 8.200962,
+    "exp": "2027-02-04"
+   },
+   {
+    "from": "Dorian Finney-Smith",
+    "amt": 4.538438,
+    "exp": "2027-09-22"
+   },
+   {
+    "from": "Mason Plumlee",
+    "amt": 2.296274,
+    "exp": "2027-02-04"
+   },
+   {
+    "from": "Tyus Jones",
+    "amt": 0.110658,
+    "exp": "2027-02-05"
+   }
+  ],
+  "MEM": [
+   {
+    "from": "Jaren Jackson Jr.",
+    "amt": 28.87292,
+    "exp": "2027-02-03"
+   },
+   {
+    "from": "Ja Morant",
+    "amt": 2.163172,
+    "exp": "2027-07-06"
+   }
+  ],
+  "BOS": [
+   {
+    "from": "Anfernee Simons",
+    "amt": 27.678571,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Jaylen Brown",
+    "amt": 2.952348,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Xavier Tillman",
+    "amt": 2.546674,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Josh Minott",
+    "amt": 2.37887,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Chris Boucher",
+    "amt": 2.296274,
+    "exp": "2027-02-05"
+   }
+  ],
+  "MIL": [
+   {
+    "from": "Giannis Antetokounmpo",
+    "amt": 25.456566,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Bobby Portis",
+    "amt": 0.085763,
+    "exp": "2027-07-06"
+   }
+  ],
+  "OKC": [
+   {
+    "from": "Luguentz Dort",
+    "amt": 17.722222,
+    "exp": "2027-07-19"
+   },
+   {
+    "from": "Isaiah Joe",
+    "amt": 11.323006,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Ousmane Dieng",
+    "amt": 6.670882,
+    "exp": "2027-02-04"
+   },
+   {
+    "from": "Aaron Wiggins",
+    "amt": 5.764638,
+    "exp": "2027-07-06"
+   }
+  ],
+  "CLE": [
+   {
+    "from": "Max Strus",
+    "amt": 16.660836,
+    "exp": "2027-08-20"
+   },
+   {
+    "from": "Lonzo Ball",
+    "amt": 10.0,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "De'Andre Hunter",
+    "amt": 1.439674,
+    "exp": "2027-02-01"
+   }
+  ],
+  "UTA": [
+   {
+    "from": "Walker Kessler",
+    "amt": 15.056444,
+    "exp": "2027-07-07",
+    "st": 1
+   },
+   {
+    "from": "Jock Landale",
+    "amt": 2.296274,
+    "exp": "2027-02-05"
+   }
+  ],
+  "DET": [
+   {
+    "from": "Isaiah Stewart",
+    "amt": 15.0,
+    "exp": "2027-07-08"
+   },
+   {
+    "from": "Marcus Sasser",
+    "amt": 5.198983,
+    "exp": "2027-07-08"
+   }
+  ],
+  "HOU": [
+   {
+    "from": "Dorian Finney-Smith",
+    "amt": 13.335,
+    "exp": "2027-07-06"
+   }
+  ],
+  "MIN": [
+   {
+    "from": "Mike Conley Jr.",
+    "amt": 10.774038,
+    "exp": "2027-02-03"
+   },
+   {
+    "from": "Rob Dillingham",
+    "amt": 6.57612,
+    "exp": "2027-02-05"
+   }
+  ],
+  "DEN": [
+   {
+    "from": "Peyton Watson",
+    "amt": 10.232558,
+    "exp": "2027-08-20",
+    "st": 1
+   },
+   {
+    "from": "Aaron Gordon",
+    "amt": 7.501847,
+    "exp": "2027-12-17"
+   },
+   {
+    "from": "Hunter Tyson",
+    "amt": 2.221677,
+    "exp": "2027-02-05"
+   }
+  ],
+  "DAL": [
+   {
+    "from": "Anthony Davis",
+    "amt": 7.004114,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Jaden Hardy",
+    "amt": 2.90952,
+    "exp": "2027-02-05"
+   }
+  ],
+  "ORL": [
+   {
+    "from": "Tyus Jones",
+    "amt": 7.0,
+    "exp": "2027-02-04"
+   }
+  ],
+  "TOR": [
+   {
+    "from": "Ochai Agbaji",
+    "amt": 6.383525,
+    "exp": "2027-02-05"
+   }
+  ],
+  "WAS": [
+   {
+    "from": "Jaden Hardy",
+    "amt": 6.0,
+    "exp": "2027-07-07"
+   },
+   {
+    "from": "D'Angelo Russell",
+    "amt": 5.96925,
+    "exp": "2027-07-08"
+   }
+  ],
+  "SAC": [
+   {
+    "from": "Dario Saric",
+    "amt": 5.4264,
+    "exp": "2027-02-01"
+   },
+   {
+    "from": "Devin Carter",
+    "amt": 5.15808,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Nique Clifford",
+    "amt": 3.2634,
+    "exp": "2027-11-08"
+   }
+  ],
+  "PHX": [
+   {
+    "from": "Nick Richards",
+    "amt": 5.0,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Nigel Hayes-Davis",
+    "amt": 2.048494,
+    "exp": "2027-02-05"
+   }
+  ],
+  "NOP": [
+   {
+    "from": "Jose Alvarado",
+    "amt": 4.5,
+    "exp": "2027-02-05"
+   }
+  ],
+  "PHI": [
+   {
+    "from": "Jared McCain",
+    "amt": 4.22136,
+    "exp": "2027-02-04"
+   },
+   {
+    "from": "Eric Gordon",
+    "amt": 2.296274,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Johni Broome",
+    "amt": 2.150917,
+    "exp": "2027-07-28"
+   }
+  ],
+  "LAC": [
+   {
+    "from": "Kobe Brown",
+    "amt": 2.65488,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Ivica Zubac",
+    "amt": 1.314427,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "John Collins",
+    "amt": 0.339164,
+    "exp": "2027-07-06"
+   },
+   {
+    "from": "Chris Paul",
+    "amt": 0.145357,
+    "exp": "2027-02-05"
+   }
+  ],
+  "ATL": [
+   {
+    "from": "Vit Krejci",
+    "amt": 2.349578,
+    "exp": "2027-02-01"
+   },
+   {
+    "from": "Luke Kennard",
+    "amt": 2.168224,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Trae Young",
+    "amt": 1.357993,
+    "exp": "2027-01-09"
+   }
+  ],
+  "GSW": [
+   {
+    "from": "Trayce Jackson-Davis",
+    "amt": 2.221677,
+    "exp": "2027-02-05"
+   }
+  ],
+  "IND": [
+   {
+    "from": "Kam Jones",
+    "amt": 1.075459,
+    "exp": "2027-07-06"
+   }
+  ],
+  "NYK": [
+   {
+    "from": "Dalen Terry",
+    "amt": 0.899118,
+    "exp": "2027-02-05"
+   },
+   {
+    "from": "Guerschon Yabusele",
+    "amt": 0.100882,
+    "exp": "2027-02-05"
+   }
+  ]
+ },
+ "mle": {
+  "ATL": 0.944,
+  "CHA": 0.847,
+  "DAL": 12.04,
+  "DET": 3.72,
+  "HOU": 8.98,
+  "IND": 6.99,
+  "LAC": 1.04,
+  "MEM": 4.69,
+  "MIA": 3.38,
+  "MIL": 15.044,
+  "NOP": 7.04,
+  "PHI": 0.044,
+  "POR": 15.044,
+  "SAC": 15.044,
+  "TOR": 15.044,
+  "UTA": 3.04,
+  "WAS": 15.044
+ },
+ "bae": {
+  "ATL": 5.477,
+  "BOS": 5.477,
+  "HOU": 5.477,
+  "IND": 5.477,
+  "LAC": 5.477,
+  "MEM": 5.477,
+  "MIA": 5.477,
+  "MIL": 5.477,
+  "NOP": 5.477,
+  "POR": 5.477,
+  "SAS": 5.477,
+  "TOR": 5.477,
+  "DAL": 0.278,
+  "PHI": 2.08
+ },
+ "room": {
+  "BKN": 9.366,
+  "CHI": 9.366
+ },
+ "tax": {
+  "CLE": 6.04,
+  "DEN": 6.04,
+  "NYK": 6.064,
+  "OKC": 0.210431,
+  "ORL": 6.064
+ },
+ "cashOut": {
+  "ATL": 8.345,
+  "CHA": 6.385,
+  "CLE": 1.145,
+  "LAC": 6.395,
+  "MIN": 4.495,
+  "PHX": 5.295
+ },
+ "cashIn": {
+  "CHA": 3.995,
+  "CHI": 6.495,
+  "HOU": 8.385,
+  "MIL": 7.395,
+  "NOP": 5.295,
+  "PHI": 7.495,
+  "UTA": 4.495,
+  "WAS": 5.495
+ }
+}

@@ -1,0 +1,215 @@
+team,player,pos,age,status,option,rights,low,high
+ATL,C.J. McCollum,SG,35,UFA,,Bird,8,14
+ATL,Luguentz Dort,SG,27,UFA,,Bird,12,17
+ATL,Dorian Finney-Smith,PF,33,NG,13.34,Early Bird,6,10
+ATL,Jock Landale,C,31,UFA,,Early Bird,5,9
+ATL,Mouhamed Gueye,PF,24,UFA,,Bird,2.6,4
+BOS,Paul George,SG,36,PO,56.59,Bird,25,35
+BOS,Luka Garza,C,27,UFA,,Early Bird,3,6
+BOS,Mike Conley,PG,39,UFA,,Non-Bird,2.6,2.6
+BKN,Jordan Poole,SG,27,UFA,,Bird,8,14
+BKN,Julius Randle,PF,32,PO,35.80,Bird,28,36
+BKN,Day'Ron Sharpe,C,25,TO,10.00,Bird,12,17
+BKN,Moritz Wagner,C,29,MO,9.45,Non-Bird,7,11
+BKN,Keon Ellis,SG,26,MO,9.00,Non-Bird,4,8
+BKN,Noah Clowney,PF,22,UFA,,Bird,8,13
+BKN,Josh Minott,SF,24,TO,4.50,Early Bird,4,7
+CHA,Grayson Allen,SG,31,PO,19.38,Bird,14,19
+CHA,Dennis Schröder,PG,33,NG,15.51,Early Bird,6,10
+CHA,Grant Williams,PF,28,UFA,,Bird,8,13
+CHA,Tidjane Salaün,PF,21,UFA,,Bird,4,8
+CHA,Moussa Diabaté,PF,24,UFA,,Bird,14,20
+CHI,Norman Powell,SG,33,TO,22.57,Non-Bird,18,24
+CHI,Isaac Okoro,SG,25,UFA,,Bird,7,11
+CHI,Buddy Hield,SG,34,PO,10.10,Bird,5,9
+CHI,Jalen Smith,PF,26,UFA,,Bird,12,17
+CHI,Zach Collins,C,29,TO,8.50,Bird,2.6,5
+CHI,Tre Jones,PG,26,TO,8.00,Bird,10,14
+CHI,Leonard Miller,SF,23,UFA,,Bird,2.6,5
+CHI,Drew Peterson,PF,27,TO,2.76,Non-Bird,2.6,2.6
+CLE,Mario Hezonja,SF,31,UFA,,Non-Bird,3,6
+CLE,Thomas Bryant,C,29,UFA,,Early Bird,2.6,5
+CLE,Nae'Qwan Tomlin,F,26,RFA,,Bird,2.6,4
+CLE,Craig Porter Jr.,G,26,UFA,,Bird,3,6
+CLE,Tyrese Proctor,SG,22,NG,2.53,Early Bird,3,6
+CLE,Khalifa Diop,C,24,NG,2.29,Non-Bird,2.6,2.6
+DAL,Kyrie Irving,PG,34,PO,42.42,Bird,30,38
+DAL,Santi Aldama,C,25,TO,17.01,Bird,11,16
+DAL,Caleb Martin,SF,31,PO,9.37,Bird,4,7
+DAL,Max Christie,SG,23,PO,8.86,Bird,6,9
+DAL,Dereck Lively II,C,22,RFA,,Bird,18,26
+DAL,Marcus Sasser,PG,26,RFA,,Bird,3,7
+DAL,Tarik Biberovic,SF,25,TO,3.00,Non-Bird,2.6,4
+DAL,Moussa Cisse,F,24,NG,2.57,Early Bird,2.6,4
+DEN,Nikola Jokić,C,31,PO,62.84,Bird,58,61.6
+DEN,Cameron Johnson,SF,30,UFA,,Bird,14,20
+DEN,Rui Hachimura,PF,28,TO,14.00,Non-Bird,12,16
+DEN,Derrick Jones Jr.,SF,29,UFA,,Bird,9,13
+DEN,Kris Dunn,PG,32,UFA,,Bird,5,8
+DEN,Julian Strawther,SG,24,RFA,,Bird,6,10
+DEN,DaRon Holmes II,C,24,UFA,,Bird,2.6,4
+DEN,DeMar DeRozan,SF,37,UFA,,Non-Bird,2.6,6
+DEN,Marvin Bagley III,PF,27,UFA,,Non-Bird,2.6,5
+DEN,Tyus Jones,PG,30,UFA,,Early Bird,2.6,2.6
+DEN,Alpha Diallo,SF,29,UFA,,Non-Bird,2.6,2.6
+DET,John Collins,PF,29,NG,17.00,Non-Bird,13,17
+DET,Duncan Robinson,SF,32,NG,15.15,Bird,14,18
+DET,Isaiah Joe,SG,27,TO,11.32,Bird,13,17
+DET,Paul Reed,C,27,UFA,,Bird,12,18
+DET,Daniss Jenkins,G,25,RFA,,Bird,14,20
+DET,Javonte Green,SG,33,UFA,,Early Bird,2.6,5
+DET,Taurean Prince,SF,32,UFA,,Bird,2.6,2.6
+DET,Tolu Smith,F,26,RFA,,Bird,2.6,2.6
+GSW,Jimmy Butler III,SF,37,UFA,,Bird,15,30
+GSW,Draymond Green,PF,36,UFA,,Bird,12,20
+GSW,Kristaps Porziņģis,PF,31,NG,20.00,Bird,16,22
+GSW,Al Horford,C,40,PO,7.16,Early Bird,3,6
+GSW,De'Anthony Melton,SG,28,PO,6.37,Early Bird,8,12
+GSW,Gary Payton II,PG,34,UFA,,Bird,2.6,4
+GSW,Georges Niang,PF,33,UFA,,Non-Bird,2.6,4
+GSW,Charles Bassey,C,26,UFA,,Early Bird,5,9
+GSW,Brandon Williams,PG,26,UFA,,Non-Bird,4,8
+GSW,Will Richard,G,24,NG,2.53,Early Bird,2.6,5
+HOU,Kevin Durant,SF,38,PO,46.10,Bird,35,46
+HOU,Fred VanVleet,PG,32,UFA,,Bird,14,22
+HOU,Marcus Smart,PG,32,PO,6.37,Non-Bird,5,8
+HOU,Jae'Sean Tate,SF,31,UFA,,Bird,2.6,2.6
+HOU,Bogdan Bogdanović,SG,34,UFA,,Non-Bird,2.6,2.6
+HOU,Isaiah Crawford,G,25,NG,2.66,Bird,2.6,2.6
+HOU,Bruce Thornton,PG,23,NG,2.29,Non-Bird,2.6,2.6
+IND,T.J. McConnell,PG,34,NG,11.80,Bird,5,9
+IND,Jarace Walker,PF,23,RFA,,Bird,6,10
+IND,Ben Sheppard,SF,25,RFA,,Bird,5,9
+IND,Jay Huff,C,28,TO,3.01,Bird,4,7
+IND,Quenton Jackson,G,28,NG,2.93,Bird,5,8
+IND,Larry Nance Jr.,PF,33,UFA,,Non-Bird,2.6,2.6
+IND,Johnny Furphy,SG,22,NG,2.49,Bird,2.6,4
+IND,Blake Wesley,SG,23,UFA,,Non-Bird,2.6,2.6
+LAC,Brandon Ingram,SF,29,PO,41.90,Bird,26,34
+LAC,Max Strus,SG,30,UFA,,Bird,9,13
+LAC,Brook Lopez,C,38,UFA,,Early Bird,6,10
+LAC,Zeke Nnaji,PF,25,PO,7.47,Bird,2.6,5
+LAC,Gradey Dick,SG,23,RFA,,Bird,5,9
+LAC,Bradley Beal,SG,33,PO,6.75,Early Bird,2.6,6
+LAC,Jordan Miller,SF,26,NG,5.00,Bird,4,8
+LAL,Jarred Vanderbilt,PF,27,PO,13.29,Bird,5,9
+LAL,Collin Sexton,PG,27,PO,9.83,Non-Bird,7,11
+LAL,Jaden Hardy,SG,24,TO,6.00,Bird,3,6
+LAL,Jake LaRavia,PF,25,UFA,,Early Bird,7,11
+LAL,Kevon Looney,C,30,UFA,,Non-Bird,2.6,2.6
+LAL,Ziaire Williams,SF,25,UFA,,Non-Bird,5,9
+LAL,Matisse Thybulle,SG,29,UFA,,Non-Bird,4,7
+LAL,Bronny James,PG,22,NG,2.49,Bird,2.6,2.6
+LAL,Adou Thiero,SF,22,TO,2.53,Early Bird,2.6,4
+MEM,Jerami Grant,PF,32,PO,36.41,Bird,8,14
+MEM,Isaiah Stewart,C,25,TO,15.00,Bird,11,15
+MEM,Ty Jerome,SG,29,PO,9.66,Early Bird,22,30
+MEM,Taylor Hendricks,PF,23,UFA,,Bird,8,13
+MEM,Kris Murray,SF,26,RFA,,Bird,4,7
+MEM,Olivier-Maxence Prosper,PF,24,UFA,,Early Bird,2.6,4
+MEM,Scotty Pippen Jr.,PG,26,TO,2.79,Bird,4,8
+MEM,GG Jackson,PF,22,UFA,,Bird,5,9
+MEM,Jaylen Wells,SG,23,TO,2.49,Bird,8,12
+MIA,Giannis Antetokounmpo,PF,32,PO,62.79,Bird,58,61.6
+MIA,Bobby Portis,PF,31,PO,15.60,Bird,7,11
+MIA,Davion Mitchell,PG,28,UFA,,Bird,20,27
+MIA,Tim Hardaway Jr.,SG,34,UFA,,Non-Bird,2.6,5
+MIA,Klay Thompson,SG,36,PO,5.88,Non-Bird,5,9
+MIA,Dru Smith,SG,28,NG,2.93,Bird,3,6
+MIA,Simone Fontecchio,SF,31,UFA,,Bird,2.6,2.6
+MIA,Nick Richards,C,29,UFA,,Non-Bird,2.6,4
+MIA,Myron Gardner,G,25,NG,2.53,Early Bird,2.6,4
+MIL,Tyler Herro,SG,26,UFA,,Bird,26,34
+MIL,Kyle Kuzma,PF,31,UFA,,Bird,10,16
+MIL,Gary Trent Jr.,SG,28,UFA,,None,3,7
+MIL,Caris LeVert,SG,32,UFA,,Early Bird,2.6,6
+MIL,Jaime Jaquez Jr.,SF,25,RFA,,Bird,18,25
+MIL,Ryan Rollins,SG,24,PO,4.00,Bird,12,18
+MIL,Jericho Sims,C,28,UFA,,Bird,2.6,4
+MIL,Bogoljub Marković,PF,21,NG,2.29,Non-Bird,2.6,2.6
+MIN,Rudy Gobert,C,34,PO,38.00,Bird,18,26
+MIN,Donte DiVincenzo,SG,29,UFA,,Bird,10,16
+MIN,Jonathan Kuminga,PF,24,PO,6.37,Non-Bird,16,23
+MIN,Cody Williams,SG,21,UFA,,Bird,3,6
+MIN,Bones Hyland,PG,26,UFA,,Bird,8,13
+MIN,Trey Lyles,PF,31,UFA,,Non-Bird,3,6
+NOP,Zion Williamson,PF,26,NG,44.89,Bird,36,45
+NOP,Michael Porter Jr.,SF,28,UFA,,Bird,30,38
+NOP,Jalen Green,SG,24,PO,36.00,Bird,20,28
+NOP,Bennedict Mathurin,SG,24,PO,7.88,Non-Bird,6,11
+NOP,AJ Johnson,PG,21,UFA,,Bird,2.6,2.6
+NOP,Bryce McGowens,SG,24,TO,2.93,Early Bird,3,6
+NOP,Trendon Watford,PF,26,UFA,,Non-Bird,2.6,5
+NOP,Karlo Matković,PF,25,RFA,,Bird,4,7
+NYK,Karl-Anthony Towns,C,31,PO,61.02,Bird,45,55
+NYK,Josh Hart,SG,31,TO,22.38,Bird,16,21
+NYK,Miles McBride,PG,26,UFA,,Bird,7,11
+NYK,Pacôme Dadiet,SG,21,UFA,,Bird,2.6,2.6
+NYK,Andre Drummond,C,33,UFA,,Non-Bird,2.6,4
+NYK,Jordan Clarkson,SG,34,UFA,,Early Bird,2.6,2.6
+NYK,James Wiseman,C,25,UFA,,Non-Bird,2.6,2.6
+NYK,Tyler Kolek,PG,25,TO,2.49,Bird,3,6
+OKC,Jaylin Williams,C,24,TO,7.77,Bird,6,9
+OKC,Nikola Topić,PG,21,UFA,,Bird,5,9
+OKC,Kenrich Williams,PF,32,UFA,,Bird,6,10
+OKC,Ajay Mitchell,PG,24,NG,2.85,Bird,24,32
+ORL,Anthony Black,SG,22,RFA,,Bird,22,29
+ORL,Goga Bitadze,C,27,UFA,,Bird,8,12
+ORL,Jamal Cain,SF,27,UFA,,Early Bird,2.6,2.6
+ORL,Nikola Vučević,C,36,UFA,,Non-Bird,2.6,5
+ORL,Jevon Carter,PG,31,UFA,,Early Bird,2.6,2.6
+ORL,Jonathan Isaac,PF,29,UFA,,Bird,2.6,4
+ORL,Kevin Porter Jr.,PG,26,TO,3.45,Non-Bird,4,9
+ORL,Noah Penda,SF,21,NG,2.53,Early Bird,3,6
+PHI,Anfernee Simons,SG,27,PO,6.30,Non-Bird,6,10
+PHI,LeBron James,F,41,PO,4.07,Non-Bird,4,16
+PHI,Dominick Barlow,PF,23,UFA,,Early Bird,6,10
+PHI,Ariel Hukporti,C,24,UFA,,Non-Bird,3,6
+PHI,Jabari Walker,SF,24,UFA,,Early Bird,3,6
+PHI,Kentavious Caldwell-Pope,SG,33,UFA,,Non-Bird,2.6,4
+PHI,Justin Edwards,SG,23,TO,2.62,Bird,2.6,2.6
+PHI,Adem Bona,C,23,NG,2.49,Bird,3,6
+PHX,Dejounte Murray,PG,30,PO,30.75,Bird,14,22
+PHX,Miles Bridges,SF,28,UFA,,Bird,20,27
+PHX,Luke Kennard,SG,30,TO,6.37,Non-Bird,5,8
+PHX,Jamaree Bouyea,PG,27,UFA,,Early Bird,2.6,2.6
+POR,Jrue Holiday,PG,36,PO,37.20,Bird,14,20
+POR,Robert Williams III,C,29,NG,14.50,Bird,10,14
+POR,Scoot Henderson,PG,22,RFA,,Bird,14,21
+POR,Damian Lillard,PG,36,PO,14.10,Early Bird,18,28
+POR,Micah Potter,C,28,UFA,,Early Bird,2.6,2.6
+POR,Vít Krejčí,PG,26,TO,3.01,Bird,2.6,5
+POR,Sidy Cissoko,SG,22,RFA,,Bird,4,8
+POR,Branden Carlson,C,27,UFA,,Non-Bird,2.6,2.6
+SAC,Zach LaVine,SG,31,UFA,,Bird,22,30
+SAC,De'Andre Hunter,SF,29,UFA,,Bird,15,21
+SAC,Malik Monk,SG,28,PO,21.58,Bird,8,13
+SAC,Ben Simmons,PG,30,UFA,,Non-Bird,2.6,2.6
+SAC,Maxime Raynaud,C,23,TO,2.53,Early Bird,6,10
+SAC,Dylan Cardwell,PF,25,NG,2.53,Early Bird,3,6
+SAC,Gabe Vincent,PG,30,UFA,,Non-Bird,2.6,2.6
+SAS,Keldon Johnson,SF,27,UFA,,Bird,10,15
+SAS,Luke Kornet,C,31,NG,9.90,Early Bird,6,9
+SAS,Harrison Barnes,PF,34,UFA,,Bird,2.6,5
+SAS,Jordan McLaughlin,PG,30,UFA,,Bird,2.6,2.6
+TOR,RJ Barrett,SG,26,UFA,,Bird,26,33
+TOR,Kyle Anderson,SF,33,UFA,,Non-Bird,2.6,2.6
+TOR,Trayce Jackson-Davis,C,26,UFA,,Bird,2.6,5
+TOR,Jamison Battle,SF,25,RFA,,Bird,5,9
+TOR,Alijah Martin,G,24,NG,2.57,Early Bird,2.6,4
+TOR,Jaden Bradley,PG,23,NG,2.29,Non-Bird,2.6,2.6
+UTA,Josh Green,SG,25,UFA,,Bird,4,8
+UTA,Jaxson Hayes,C,26,TO,6.00,Non-Bird,8,12
+UTA,Josh Okogie,SG,28,TO,6.00,Non-Bird,3,5
+UTA,Brice Sensabaugh,SF,23,RFA,,Bird,11,16
+UTA,Svi Mykhailiuk,SG,29,NG,4.03,Bird,3,6
+UTA,Kyle Filipowski,PF,23,NG,3.00,Bird,5,9
+UTA,Isaiah Collier,PG,22,UFA,,Bird,6,10
+UTA,Cam Thomas,PG,25,NG,3.22,Non-Bird,3,7
+WAS,Anthony Davis,C,33,PO,62.79,Bird,40,52
+WAS,Bilal Coulibaly,SF,22,RFA,,Bird,10,16
+WAS,Deandre Ayton,C,28,UFA,,Early Bird,3,7
+WAS,Tre Mann,PG,25,TO,8.00,Bird,5,8
+WAS,Tristan Vukčević,C,23,TO,3.14,Bird,4,7
+WAS,Justin Champagnie,SF,25,NG,3.01,Bird,7,11
+WAS,Anthony Gill,PF,34,UFA,,Bird,2.6,2.6
