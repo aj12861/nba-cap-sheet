@@ -36,3 +36,6 @@ nav b a{padding:0!important;border:0!important}nav a{text-decoration:none;paddin
 @media(min-width:641px) and (max-width:1289px){nav #jump{max-width:150px}nav a{order:2}nav::after{content:"";order:1;flex-basis:100%}}
 @media(max-width:640px){nav{gap:2px 16px}nav b{font-size:20px;flex:1 0 calc(100% - 210px)}nav a{order:1}#lang{margin-left:auto}nav #jump{order:2;flex:1 0 calc(100% - 60px);max-width:none;margin-bottom:6px}}
 main{padding-bottom:56px}.top{background:var(--band);color:#fff;padding-block:18px 28px}.top p{margin:10px 0 0;max-width:68ch;color:#dbe6f7}
+/* Opened from a phone's home screen: keeps everything clear of the clock, the notch and the bar at the bottom */
+header{padding-top:env(safe-area-inset-top)}body::before{content:"";position:fixed;z-index:50;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--band)}
+.w{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))!important}

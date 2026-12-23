@@ -63,6 +63,7 @@ Prospects, free agent estimates, the 2031-32 salaries, picks and cash inside log
 | Home page | `index.html` for its words, `js/home.js` for its figures. The figures update themselves |
 | How a page looks | the file with its name in `css/` |
 | Colors, light and dark | the list at the top of `css/site.css` |
+| Phone icon and app name | the `icon` pictures and `app.webmanifest` in `css/`. The iPhone name is near the top of `index.html` |
 | How a page works | the file with its name in `js/` |
 | Trade rules | `js/trade-rules.js` |
 | Lottery rules and who owns each 2027 pick | `js/lottery-rules.js` |

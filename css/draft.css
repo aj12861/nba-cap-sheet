@@ -7,7 +7,7 @@
 .strw.stdg{background:var(--bg);outline:2px solid var(--over);outline-offset:-2px}body.dging,body.dging *{cursor:grabbing!important}
 #gh{position:fixed;z-index:20;left:0;top:0;pointer-events:none;background:var(--over);color:var(--onover);font-weight:700;padding:6px 14px;border-radius:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:1080px){.dl{grid-template-columns:minmax(0,1fr);gap:26px}.sim{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}#lot{scroll-margin-top:120px}}
+@media(max-width:1080px){.dl{grid-template-columns:minmax(0,1fr);gap:26px}.sim{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}#lot{scroll-margin-top:120px}}
 @media(max-width:560px){.sim{gap:8px;padding-block:10px 8px}.sim button{flex:1;padding-inline:6px;font-size:15px}#dm{flex:1 0 100%;font-size:14px}.strw{gap:0 3px;grid-template-columns:24px 18px minmax(0,1fr) auto 24px}.sts{gap:0 10px}.strw .strc{font-size:13px}.strw .n{font-size:13px}.strw .stsl{min-width:24px;font-size:14px;padding-inline:2px}.strw .sttn{font-size:15px;text-overflow:clip}.strw .stlo{display:none}.strw .stab{display:inline}}
 .dr{display:grid;grid-template-columns:44px minmax(0,1fr) 50px 80px 80px 64px;gap:0 14px;align-items:center;min-height:44px;padding-inline:8px}.dr .n{white-space:nowrap}
 .dr:nth-child(odd){background:var(--panel)}.dr.dh .n{white-space:normal}.dr.dh{background:none;font-size:14px;align-items:end;min-height:36px;padding-bottom:4px}.dr>b{font:800 24px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
