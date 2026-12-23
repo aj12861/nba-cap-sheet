@@ -1,6 +1,7 @@
 // Translations. Each file in lang/ maps the English on the page to one language. {0}, {1}... stand for a
 // team, player, number or date, or for a phrase that has its own line.
 const Lang=(()=>{
+ const V=document.currentScript.src.split('?')[1]||''; // the version the publish step added to this file's link
  const CODES=['en','es','fr','it','pt','de','sr'],NUM={no:0,none:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15};
  let exact=new Map,pats=[],on=false,memo=new Map,want='en';
  // Reads one language file. Exact phrases go in a table; phrases with {0} become patterns, longest first.
@@ -28,7 +29,7 @@ const Lang=(()=>{
  function el(e){let o=attrs.get(e);for(const a of A){if(!e.hasAttribute(a))continue;if(!o)attrs.set(e,o={});o[a]??=e.getAttribute(a);e.setAttribute(a,text(o[a]))}}
  function walk(root){if(root.nodeType==3)return node(root);if(root.nodeType!=1)return;el(root);const w=document.createTreeWalker(root,5);while(w.nextNode())w.currentNode.nodeType==3?node(w.currentNode):el(w.currentNode)}
  async function set(l){if(!CODES.includes(l))l='en';want=l;
-  if(l=='en')on=false;else{let rows;try{const r=await fetch(`lang/${l}.json`);if(!r.ok)throw 0;rows=await r.json()}catch(e){return}if(want!=l)return;read(rows);on=true}
+  if(l=='en')on=false;else{let rows;try{const r=await fetch(`lang/${l}.json${V&&'?'+V}`);if(!r.ok)throw 0;rows=await r.json()}catch(e){return}if(want!=l)return;read(rows);on=true}
   memo=new Map;document.documentElement.lang=l=='sr'?'sr-Latn':l;walk(document.body);document.title=text('NBA cap sheet')}
  function start(l){new MutationObserver(m=>{if(on)for(const x of m)x.addedNodes.forEach(walk)}).observe(document.body,{childList:true,subtree:true});set(l)}
  return{set,start,codes:CODES};
