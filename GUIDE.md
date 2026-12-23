@@ -138,7 +138,7 @@ Paste in the daily report if it asked for something, and attach only the files f
 
 A message to start with:
 
-> This is my NBA cap sheet website, hosted on GitHub Pages. GUIDE.md explains how it's organized. I've attached the files for this change. Please [describe the change], keep the format exactly the same, and give me back each file you changed so I can upload it.
+> This is my site, AJ NBA Cap Sheet, hosted on GitHub Pages. GUIDE.md explains how it's organized. I've attached the files for this change. Please [describe the change], keep the format exactly the same, and give me back each file you changed so I can upload it.
 
 ## Moving to a new season
 
@@ -152,6 +152,6 @@ This is the biggest job of the year, and worth planning for July. These all need
 - `data/players.csv`: a new last season column, and the old current season moved into `players-history.csv`
 - `data/teams.csv`: moved into `teams-history.csv`, then replaced
 - `settings.json`: `jjnba` off until everything else is ready, the new `season`, an empty `skip_games` list, and `"new_season": true` until the first games have been played, so the daily job accepts records starting again from zero. Switch `standings` off over the summer.
-- `index.html`: every mention of the season
+- `index.html`: every mention of the season, and the dollar amounts on the CBA page
 
 Search the whole project for `2026-27`, `2027` and `sal_26_27` to find the rest.

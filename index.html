@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>NBA cap sheet</title>
+<title>AJ NBA Cap Sheet</title>
 <meta name="description" content="Payrolls, contracts, exceptions, draft picks, free agents, a trade machine and a draft lottery simulator for all 30 NBA teams.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>try{const t=localStorage.getItem('theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/player.css">
 <link rel="stylesheet" href="css/footer.css">
 </head><body>
-<header><nav class="w" aria-label="Site"><b><a href="#home">NBA cap sheet</a></b><a href="#league">League</a><a href="#players">Players</a><a href="#draft">Draft</a><a href="#rules">Rules</a><a href="#trade">Trades</a><a href="#freeagents">Free agents</a><a href="#transactions">Transactions</a>
+<header><nav class="w" aria-label="Site"><b><a href="#home">AJ NBA Cap Sheet</a></b><a href="#league">League</a><a href="#players">Players</a><a href="#freeagents">Free Agency</a><a href="#draft">Draft</a><a href="#trade">Trades</a><a href="#transactions">Transactions</a><a href="#cba">CBA</a>
 <button id="gsb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg><span class="vh">Search the whole site</span></button>
 <select id="jump" aria-label="Open a team"><option value="">Open a team</option></select>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="sr">Srpski</option></select>
@@ -30,11 +30,11 @@
 <div class="w hs"><h2>What you can do here</h2><div class="hw">
 <a href="#league"><h3>League</h3><b id="hf-league"></b><span>Every team's payroll against the luxury tax and the aprons, back to 2023-24.</span></a>
 <a href="#players"><h3>Players</h3><b id="hf-players"></b><span>What every player is owed each season, with options, stats and his last 10 games.</span></a>
+<a href="#freeagents"><h3>Free Agency</h3><b id="hf-fa"></b><span>Options, Bird rights, projected salaries and every team's cap space for 2027-28.</span></a>
 <a href="#draft"><h3>Draft</h3><b id="hf-draft"></b><span>Run the lottery, rearrange the standings, and see the odds for every pick and the top 100 prospects.</span></a>
-<a href="#rules"><h3>Rules</h3><b id="hf-rules"></b><span>What each cap line takes away, how hard caps work, and which picks teams can trade.</span></a>
 <a href="#trade"><h3>Trades</h3><b id="hf-trade"></b><span>Build a deal for two to four teams and check it against the collective bargaining agreement.</span></a>
-<a href="#freeagents"><h3>Free agents</h3><b id="hf-fa"></b><span>Options, Bird rights, projected salaries and every team's cap space for 2027-28.</span></a>
 <a href="#transactions"><h3>Transactions</h3><b id="hf-tx"></b><span>Every trade, signing, extension and waiver we have, newest first.</span></a>
+<a href="#cba"><h3>CBA</h3><b id="hf-rules"></b><span>The cap lines, hard caps, trades, sign-and-trades, extensions and roster rules, explained.</span></a>
 </div></div>
 <div class="w hs"><h2>All 30 teams</h2><p style="margin:-4px 0 14px">Room under the first apron, in millions of dollars. Teams over the line are highlighted.</p><div class="ht" id="ht"></div></div>
 <div class="w hs h2c"><div><h2>Latest moves</h2><div class="hm" id="hm"></div><p><a href="#transactions">See all transactions</a></p></div>
@@ -96,8 +96,10 @@
 </div></section>
 
 <section id="v-rules" hidden>
-<div class="top"><div class="w"><h1>Each line takes away more tools</h1><p>The NBA has a soft cap, so teams can go over it. What they lose depends on which line they cross. These are the 2026-27 amounts.</p></div></div>
-<div class="w">
+<div class="top"><div class="w"><h1>How the CBA works</h1><p>The CBA is the agreement between the NBA and its players that sets the rules for salaries, trades and free agency. These are the 2026-27 amounts.</p></div></div>
+<div style="background:var(--panel)"><div class="w srcs"><h2>Go to the source</h2><ul><li><a href="https://ak-static.cms.nba.com/wp-content/uploads/sites/4/2024/06/2023-NBA-Collective-Bargaining-Agreement-Final.pdf" target="_blank" rel="noopener">Full 2023 agreement (PDF)</a><span>The complete legal text, in English</span></li><li><a href="https://official.nba.com/wp-content/uploads/sites/4/2024/11/2024-25-CBA-101.pdf" target="_blank" rel="noopener">CBA 101 (PDF)</a><span>The NBA's shorter guide, 2024-25 edition</span></li><li><a href="https://official.nba.com/" target="_blank" rel="noopener">NBA Official</a><span>The league's site for rules and documents</span></li></ul></div></div>
+<div class="w"><nav class="toc" aria-label="On this page" id="toc"></nav>
+<h2>The cap lines</h2><p style="max-width:70ch;margin:8px 0 0">The NBA has a soft cap, so teams can go over it. What they lose depends on which line they cross.</p>
 <div class="lv"><h3>Minimum payroll<b>$148.465M</b></h3><p>Teams are expected to spend at least this much. Those that don't give up part of their share of tax money.</p></div>
 <div class="lv"><h3>Salary cap<b>$164.961M</b></h3><p>Teams under it can sign free agents into their space. Teams over it need an exception, such as Bird rights, the mid-level or a minimum contract.</p></div>
 <div class="lv"><h3>Luxury tax<b>$200.428M</b></h3><p>Teams over this line pay a tax for each dollar above it. The rate climbs with the amount, and climbs faster for repeat payers. The bill depends on payroll at the end of the regular season, so teams can still duck under.</p></div>
@@ -109,7 +111,30 @@
 <div class="lv"><h3>Capped at the second apron<b>$221.686M</b></h3><div><ul><li><strong>Taxpayer mid-level:</strong> signing a player with any part of the mid-level, up to $6.064M</li><li><strong>Combining salaries:</strong> adding two or more players' salaries together to match a bigger one in a trade</li><li><strong>Sending cash</strong> in a trade</li><li><strong>Signing and trading away its own player,</strong> then using his salary to bring someone back</li></ul><p class="hcl" id="hc2"></p></div></div>
 <div class="lv"><h3>Already over the line?</h3><p>A team above an apron can use one of that line's tools only if the same move brings it back under. If a team triggers both caps, the lower one applies.</p></div>
 <div class="lv"><h3>No hard cap</h3><p class="hcl" id="hc0"></p></div>
-</div></div></section>
+<h2>Trading players</h2>
+<div class="lv"><h3>Matching salaries in a trade</h3><div><p>A team over the cap has to send out salary close to what it takes back, or use an exception. The closer a team is to the aprons, the less extra it can bring in.</p><p class="hcl"><a href="#trade">See the exact amounts and test a deal</a></p></div></div>
+<div class="lv"><h3 data-k="aggregating aggregate aggregation">Combining salaries</h3><div><p>Also called aggregating: a team adds up two or more players' salaries to match one bigger salary.</p><ul><li>It hard-caps the team at the second apron, and teams above that line can't do it</li><li>A player a team traded for can't be combined for two months, unless he fit into cap space</li><li>Stacking several minimum contracts is limited, except from December 15 to the trade deadline</li></ul></div></div>
+<div class="lv"><h3 data-k="tpe traded player exception">Trade exceptions</h3><div><p>A team over the cap that sends out more salary than it takes back can get a credit for the difference. It has a year to use it to bring in a player without sending salary. It can't be combined with a player's salary, and each team page lists the ones still open.</p></div></div>
+<div class="lv"><h3 data-k="base year compensation byc">Sign-and-trades</h3><div><p>A free agent's old team signs him and trades him right away, so both sides get something.</p><ul><li>Only the team he finished last season with can do it, and only before the regular season starts</li><li>The contract has to cover three or four seasons, with the first one fully guaranteed</li><li>The team that gets him is hard-capped at the first apron</li><li>If he gets a raise of more than 20%, his old team may count only his previous salary or half the new one, whichever is higher</li></ul></div></div>
+<div class="lv"><h3 data-k="restrictions dates">When a player can be traded</h3><div><ul><li>Signed as a free agent: December 15, or three months after signing if that's later</li><li>Re-signed with Bird or Early Bird rights for a raise of more than 20%, by a team over the cap: January 15, or three months if that's later</li><li>Draft picks and two-way players: 30 days after signing</li><li>Claimed off waivers: 30 days</li><li>Signed a large extension: six months, or a year for a supermax</li></ul></div></div>
+<div class="lv"><h3 data-k="no-trade clause veto consent">Players who can say no</h3><div><p>Most players can't block a trade. These can:</p><ul><li>A player on a one-year deal who would lose his Bird or Early Bird rights by moving</li><li>A restricted free agent whose team matched another team's offer, for one year</li><li>A player with a no-trade clause, which takes eight seasons in the NBA and four with that team</li></ul></div></div>
+<div class="lv"><h3 data-k="trade kicker kickers">Trade bonuses</h3><div><p>Also called trade kickers: some contracts pay a bonus of up to 15% of the remaining salary the first time the player is traded. It adds to his cap figure, so it can break a close deal.</p></div></div>
+<div class="lv"><h3>Getting a traded player back</h3><div><p>If his new team waives him, the team that traded him can't sign him for a year, or until the July after his contract ends if that's sooner.</p></div></div>
+<div class="lv"><h3>Trading picks</h3><div><p><a href="#draft">The rules for draft picks are on the Draft page</a></p></div></div>
+<h2>Contracts and extensions</h2>
+<div class="lv"><h3>Maximum salaries</h3><div><p>The most a player can earn in the first season of a deal depends on his years in the NBA.</p><ul><li>Up to six seasons: 25% of the cap, or $41.24M</li><li>Seven to nine seasons: 30%, or $49.49M</li><li>Ten or more seasons: 35%, or $57.74M</li></ul><p class="hcl">A player can always get 105% of his last salary, even if that's above his maximum.</p></div></div>
+<div class="lv"><h3>Yearly raises</h3><div><p>Up to 8% of the first-year salary for a player who re-signs with Bird or Early Bird rights or signs an extension. Up to 5% for everyone else.</p></div></div>
+<div class="lv"><h3 data-k="designated rookie max">Rookie extensions</h3><div><p>A first-round pick can extend after his third season, from July until the day before the regular season. The deal can add up to five seasons and start at up to 25% of the cap, or 30% if he earns major awards.</p></div></div>
+<div class="lv"><h3>Veteran extensions</h3><div><ul><li>Open two years after signing a three- or four-year deal, or three years after signing a longer one</li><li>Can run up to five seasons, counting what's left on the current deal</li><li>Can start at 140% of his last salary or 140% of the league's estimated average (about $21.2M), whichever is higher, but never above his maximum</li><li>During the season, only players in the last year of their deals can sign one</li><li>For six months after a trade, limited to four seasons in total and 120% instead of 140%</li></ul></div></div>
+<div class="lv"><h3 data-k="designated veteran">Supermax</h3><div><p>Lets a star with seven to nine seasons start at up to 35% of the cap, a rate normally saved for ten-year players.</p><ul><li>He must have made All-NBA or won Defensive Player of the Year last season or in two of the last three, or won MVP in any of the last three</li><li>He can't have changed teams, except in a trade during his first four seasons</li></ul></div></div>
+<h2>Free agency and roster rules</h2>
+<div class="lv"><h3>Bird rights</h3><div><p><a href="#freeagents">Explained on the Free Agency page, with every player's rights</a></p></div></div>
+<div class="lv"><h3 data-k="rfa qualifying offer sheet match">Restricted free agents</h3><div><p>A player coming off his rookie-scale deal, or with three or fewer seasons, becomes restricted if his team makes a qualifying offer by June 29. Another team can sign him to an offer sheet, and his team then has a day or two to match it and keep him.</p></div></div>
+<div class="lv"><h3>Two-way contracts</h3><div><p>Each team can have three, for players with up to three seasons of experience. They pay half the rookie minimum ($678,882 this season) and allow up to 50 NBA games, but not the playoffs.</p></div></div>
+<div class="lv"><h3>10-day contracts</h3><div><p>Allowed from January 5, for 10 days or three games, whichever is longer. After two with the same team, the player normally has to be signed for the rest of the season or let go.</p></div></div>
+<div class="lv"><h3 data-k="buyout stretch provision dead money">Waivers and stretched contracts</h3><div><p>When a team waives a player, others have 48 hours to claim his contract. If nobody does, he becomes a free agent and his guaranteed money stays on his old team's books. The team can stretch that cost over twice the seasons left, plus one. To stretch the current season too, the player has to clear waivers before September 1.</p></div></div>
+<p class="note" style="margin-top:28px">These are simplified, and most have exceptions. The agreement itself is the final word. Trade, contract and roster rules were checked against the July 2026 edition of CBA 101 and Hoops Rumors.</p>
+</div></section>
 
 <section id="v-trade" hidden>
 <div class="top"><div class="w"><h1>Trade machine</h1><p>Pick two to four teams, then tick the players and picks that move. Every deal is checked against the 2023 collective bargaining agreement with 2026-27 amounts.</p></div></div>

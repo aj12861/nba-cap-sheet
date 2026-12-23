@@ -1,6 +1,6 @@
 // Site search, on the home page and behind the search button in the top bar. Headings are read from the page, so they match in whichever language is showing.
 let go2=null,gi=-1,gres=[];
-const PG=[['players','salary contract list'],['draft','lottery standings odds mock prospects big board'],['rules','cba collective bargaining cap luxury tax apron exceptions mid-level'],['trade','trade machine checker'],['freeagents','free agency cap space bird rights'],['transactions','signings waivers extensions moves log two-way']];
+const PG=[['players','salary contract list'],['draft','lottery standings odds mock prospects big board'],['cba','rules reglas règles regole regras regeln pravila collective bargaining agreement cap luxury tax apron exceptions mid-level'],['trade','trade machine checker'],['freeagents','free agency cap space bird rights'],['transactions','signings waivers extensions moves log two-way']];
 // Other names people type for a school.
 const SCH={BYU:'Brigham Young',UConn:'Connecticut',USC:'Southern California Southern Cal',LSU:'Louisiana State',UCLA:'California Los Angeles',UNLV:'Nevada Las Vegas',TCU:'Texas Christian',VCU:'Virginia Commonwealth',UCF:'Central Florida',SMU:'Southern Methodist','NC State':'North Carolina State','North Carolina':'UNC','St. John\'s':'Saint Johns','Saint Joseph\'s':'St Josephs','Saint Mary\'s':'St Marys','Saint Louis':'St Louis',Pittsburgh:'Pitt',Mississippi:'Ole Miss','UC Santa Barbara':'UCSB California Santa Barbara','SE Melbourne':'South East Melbourne'};
 let piP;const loadPI=()=>PI?Promise.resolve(PI):piP??=fetch('data/playerinfo.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>PI=j).catch(e=>{piP=null;throw e});
@@ -13,7 +13,7 @@ function gsFind(){
  const nav=Object.fromEntries([...document.querySelectorAll('nav a')].map(a=>[a.hash.slice(1),a.textContent]));
  for(const[h,k]of PG)add(score(nav[h],k,1),{h,n:nav[h],s:'<span>Page</span>'});
  for(const p of Object.values(bySlug)){const f=PI?.p[slug(p.player)]?.d?.[3]||'',b=2-p.salary/100,sc=sch(p.player,f,b),by=sc!==null&&score(p.player,'',b)===null;many+=by;add(sc,{h:'player-'+slug(p.player),n:p.player,s:by?`<span>${esc(f)}</span>, ${esc(TN(p.team))}`:`${esc(TN(p.team))}, ${m(p.salary)}`})}
- for(const[v,h,sel]of[['rules','rules','h2,h3'],['draft','draft','h2,h3'],['trade','trade','h2'],['fa','freeagents','h2,h3']])for(const e of $('v-'+v).querySelectorAll(sel))if(!e.closest('#rest,#std')&&e.textContent){const n=e.firstChild.textContent;add(score(n,'',5),{h,n,s:esc(nav[h]),to:e})}
+ for(const[v,h,sel]of[['rules','cba','h2,h3'],['draft','draft','h2,h3'],['trade','trade','h2'],['fa','freeagents','h2,h3']])for(const e of $('v-'+v).querySelectorAll(sel))if(!e.closest('#rest,#std')&&e.textContent){const n=e.firstChild.textContent;add(score(n,e.dataset.k,5),{h,n,s:esc(nav[h]),to:e})}
  for(const p of prospects)add(sch(p.player,p.school,8+p.rank/100),{h:'draft',n:p.player,s:`<span>2027 prospect</span>, ${esc(p.school)}`,pq:p.player});
  const seen=new Set;for(const x of TX)for(const n of x.k=='trade'?Object.values(x.s).flatMap(g=>[...(g.p||[]),...(g.r||[])]):[x.p])if(n&&!bySlug[slug(n)]&&!seen.has(n)){seen.add(n);add(score(n,'',12),{h:'transactions',n,s:esc(nav.transactions),xq:n})}
  return R.sort((a,b)=>a.sc-b.sc||a.n.localeCompare(b.n)).slice(0,many?60:10);

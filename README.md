@@ -1,4 +1,4 @@
-# NBA cap sheet
+# AJ NBA Cap Sheet
 
 Payrolls, contracts, exceptions, draft picks, free agents, a trade machine and a draft lottery simulator for all 30 NBA teams.
 

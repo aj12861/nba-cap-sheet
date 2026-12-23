@@ -30,7 +30,7 @@ const Lang=(()=>{
  function walk(root){if(root.nodeType==3)return node(root);if(root.nodeType!=1)return;el(root);const w=document.createTreeWalker(root,5);while(w.nextNode())w.currentNode.nodeType==3?node(w.currentNode):el(w.currentNode)}
  async function set(l){if(!CODES.includes(l))l='en';want=l;
   if(l=='en')on=false;else{let rows;try{const r=await fetch(`lang/${l}.json${V&&'?'+V}`);if(!r.ok)throw 0;rows=await r.json()}catch(e){return}if(want!=l)return;read(rows);on=true}
-  memo=new Map;document.documentElement.lang=l=='sr'?'sr-Latn':l;walk(document.body);document.title=text('NBA cap sheet')}
+  memo=new Map;document.documentElement.lang=l=='sr'?'sr-Latn':l;walk(document.body);document.title=text('AJ NBA Cap Sheet')}
  function start(l){new MutationObserver(m=>{if(on)for(const x of m)x.addedNodes.forEach(walk)}).observe(document.body,{childList:true,subtree:true});set(l)}
  return{set,start,codes:CODES};
 })();
