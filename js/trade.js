@@ -1,7 +1,7 @@
 // Trade machine page. The rules live in trade-rules.js.
 const stuff=t=>picks.filter(p=>p.team==t).flatMap(p=>[...(['own','swap','cond','frozen'].includes(p.own)?[{own:1,what:p.note,sure:p.own!='cond',frozen:p.own=='frozen'}]:[]),...p.incoming.map(w=>({what:w,sure:Trade.sure(w)}))].map((x,i)=>({...x,from:t,year:+p.year,round:+p.round,id:[t,p.year,p.round,i].join('_')})));
 function tradeOpen(t){if(!RU){$('vt').textContent='Trade data did not load. Reload the page to try again.';return}
- S.tr??=blank();if(t&&now.some(x=>x.team==t)&&!S.tr.teams.includes(t)){S.tr=blank();S.tr.teams=[t,t=='LAL'?'NYK':'LAL']}
+ S.tr??=blank();if(t&&now.some(x=>x.team==t)&&!S.tr.teams.includes(t)){S.tr=blank();S.tr.teams=[t,t=='ATL'?'BOS':'ATL']}
  $('td').value=S.tr.date;$('td').max=Trade.DEADLINE;trade()}
 const pickOf=k=>stuff(k.slice(0,3)).find(x=>x.id==k);
 // A first that can't go outright, given everything else in the trade, can still be offered as a swap.
@@ -63,7 +63,7 @@ function verdict(){
  const R=S.tr,all=R.teams.flatMap(stuff),d={date:R.date,teams:R.teams,moves:Object.entries(R.mv).map(([k,v])=>({p:players.find(p=>p.team+p.player==k),...v})),picks:Object.entries(R.pk).map(([k,v])=>({...all.find(x=>x.id==k),...v})),cash:Object.entries(R.cash).filter(([,v])=>v.amt>0).map(([t,v])=>({from:t,...v}))};
  const any=d.moves.length+d.picks.length+d.cash.length,q=Trade.check(d,{teams:now,players,picks,rules:RU}),bad=q.teams.filter(t=>t.errors.length).length;
  const ask=q.ok&&q.teams.some(t=>t.notes.some(x=>['ntc','veto'].includes(x[0])));
- $('vgo').hidden=!any;$('tclr').disabled=!any;
+ $('vgo').hidden=!any;{const n=blank();$('tclr').disabled=!any&&S.tr.date==n.date&&S.tr.teams.join()==n.teams.join()}
  $('vt').textContent=!any?'Tick players or picks to start.':q.late?'The trade deadline is February 11, 2027. Pick an earlier date.':ask?'This trade works if the player approves it.':q.ok?'This trade works.':bad==1?'This trade doesn\'t work for one team.':`This trade doesn't work for ${bad} teams.`;
  const pk=(x,o)=>`<li>${x.year} ${x.round==1?'first':'second'}-round pick${x.prot=='swap'?' <small>Right to swap</small>':x.prot?` <small>Top-${x.prot} protected</small>`:''}${x.what?` <small>${esc(x.what)}</small>`:''}${o&&R.teams.length>2?` <small>to ${x.to}</small>`:''}</li>`;
  const ul=(h,a)=>`<h4>${h}</h4>${a.length?`<ul>${a.join('')}</ul>`:'<p style="margin:6px 0 0">Nothing</p>'}`;
@@ -81,6 +81,6 @@ $('tg').onchange=e=>{const x=e.target,D=x.dataset,R=S.tr;
 $('tg').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.tr.teams.splice(+b.dataset.x,1);trade()}};
 $('tg').addEventListener('toggle',e=>{if(e.target.dataset.o)S.tr.open[e.target.dataset.o]=e.target.open},true);
 $('tadd').onclick=()=>{S.tr.teams.push(now.find(t=>!S.tr.teams.includes(t.team)).team);trade()};
-$('tclr').onclick=()=>{const t=S.tr.teams,d=S.tr.date;S.tr={...blank(),teams:t,date:d};trade()};
+$('tclr').onclick=()=>{S.tr=blank();$('td').value=S.tr.date;trade()};
 $('td').onchange=e=>{if(e.target.value){S.tr.date=e.target.value;trade()}};
 $('vgo').onclick=()=>$('rs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

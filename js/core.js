@@ -19,7 +19,7 @@ const TN=a=>now.find(t=>t.team==a)?.name||a;
 const lk=t=>`<a href="#team-${t.toLowerCase()}">${esc(TN(t))}</a>`,via=x=>x.from==x.to?'':` <small>from ${esc(TN(x.from))}</small>`;
 const L0=LS[NOW];
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const day=s=>{const[y,mo,d]=s.split('-');return `${MON[mo-1]} ${+d}, ${y}`},m2=v=>m(v,2),blank=()=>{return{teams:['LAL','NYK'],mv:{},pk:{},cash:{},open:{},date:today()}};
+const day=s=>{const[y,mo,d]=s.split('-');return `${MON[mo-1]} ${+d}, ${y}`},m2=v=>m(v,2),blank=()=>{return{teams:['ATL','BOS'],mv:{},pk:{},cash:{},open:{},date:today()}};
 const YS=[2027,2028,2029,2030,2031],OP={PO:'Player option',TO:'Team option',MO:'Mutual option',NG:'Not guaranteed',EST:'Estimate',LAST:'May be option',LP:'Penalty'},FAN={U:'Unrestricted',R:'Restricted'};
 const at=(p,y)=>{const x=p[`sal_${y%100}_${y%100+1}`]||'',[a,t='']=x.split(':');return a=='U'||a=='R'?{fa:a}:a?{a:+a,t}:{}};
 function dec(p){if(p.status=='D')return{};if(at(p,2027).t=='LP')return{k:'U',y:2027};for(const y of YS){const c=at(p,y);if(c.fa)return{k:c.fa,y};if(['PO','TO','MO','NG'].includes(c.t))return{k:c.t,y};if(c.t=='LAST'||c.a===undefined)return{k:'S',y}}return{k:'S',y:2032}}

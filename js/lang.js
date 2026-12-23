@@ -28,10 +28,15 @@ const Lang=(()=>{
  function node(n){if(/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName))return;let o=orig.get(n);if(o===undefined)orig.set(n,o=n.nodeValue);const v=text(o);if(n.nodeValue!==v)n.nodeValue=v}
  function el(e){let o=attrs.get(e);for(const a of A){if(!e.hasAttribute(a))continue;if(!o)attrs.set(e,o={});o[a]??=e.getAttribute(a);e.setAttribute(a,text(o[a]))}}
  function walk(root){if(root.nodeType==3)return node(root);if(root.nodeType!=1)return;el(root);const w=document.createTreeWalker(root,5);while(w.nextNode())w.currentNode.nodeType==3?node(w.currentNode):el(w.currentNode)}
+ // Turns source names inside class="src" into links. It runs after each translation, so every language gets them.
+ const LINKS=[['Basketball Reference','https://www.basketball-reference.com/'],['Sports Business Classroom','https://sportsbusinessclassroom.com/'],['NBA Economics','https://github.com/jtran226/nba_economics'],['SportsDataverse','https://www.sportsdataverse.org/'],['Hoops Rumors','https://www.hoopsrumors.com/'],['RealGM','https://basketball.realgm.com/'],['Spotrac','https://www.spotrac.com/nba/'],['JJNBA','https://jjnba.com/'],['ESPN','https://www.espn.com/nba/']];
+ function sources(){document.querySelectorAll('.src').forEach(e=>{e.innerHTML=(e.dataset.src??=e.innerHTML);if(on)walk(e);
+  for(const[n,u]of LINKS){if([...e.querySelectorAll('a')].some(a=>a.textContent==n))continue;const w=document.createTreeWalker(e,4);let t;while((t=w.nextNode())&&(!t.nodeValue.includes(n)||t.parentNode.closest('a')));
+   if(t){const r=t.splitText(t.nodeValue.indexOf(n)),a=document.createElement('a');r.splitText(n.length);a.href=u;r.replaceWith(a);a.append(n)}}})}
  async function set(l){if(!CODES.includes(l))l='en';want=l;
   if(l=='en')on=false;else{let rows;try{const r=await fetch(`lang/${l}.json${V&&'?'+V}`);if(!r.ok)throw 0;rows=await r.json()}catch(e){return}if(want!=l)return;read(rows);on=true}
-  memo=new Map;document.documentElement.lang=l=='sr'?'sr-Latn':l;walk(document.body);document.title=text('AJ NBA Cap Sheet')}
- function start(l){new MutationObserver(m=>{if(on)for(const x of m)x.addedNodes.forEach(walk)}).observe(document.body,{childList:true,subtree:true});set(l)}
+  memo=new Map;document.documentElement.lang=l=='sr'?'sr-Latn':l;walk(document.body);sources();document.title=text('AJ NBA Cap Sheet')}
+ function start(l){new MutationObserver(m=>{if(on)for(const x of m)x.addedNodes.forEach(n=>x.target.closest?.('.src')||walk(n))}).observe(document.body,{childList:true,subtree:true});set(l)}
  return{set,start,codes:CODES};
 })();
 // Language menu. The choice is remembered in the visitor's browser.
