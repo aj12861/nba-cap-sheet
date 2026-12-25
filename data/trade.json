@@ -1,10 +1,9 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-25",
  "until": {
   "Donovan Mitchell": "2027-01-08",
   "Jaden McDaniels": "2027-04-19",
   "Pelle Larsson": "2027-03-22",
-  "Drew Peterson": "2027-03-11",
   "Payton Pritchard": "2027-04-16",
   "Neemias Queta": "2027-01-06",
   "Coby White": "2027-01-15",
@@ -22,6 +21,7 @@
   "Saddiq Bey": "2027-03-17",
   "DeAndre Jordan": "2026-12-15",
   "Trendon Watford": "2026-12-15",
+  "Karl-Anthony Towns": "2027-06-24",
   "Landry Shamet": "2027-01-15",
   "Kevin Porter Jr.": "2027-02-25",
   "Dillon Brooks": "2027-02-08",
@@ -166,10 +166,6 @@
   ],
   "Rudy Gobert": [
    7.5,
-   57.736
-  ],
-  "Karl-Anthony Towns": [
-   10,
    57.736
   ],
   "OG Anunoby": [
@@ -584,9 +580,9 @@
  },
  "tax": {
   "CLE": 6.044,
-  "DEN": 6.044,
+  "DEN": 6.064,
   "NYK": 6.064,
-  "OKC": 0.21,
+  "OKC": 6.064,
   "ORL": 6.064
  },
  "cashOut": {
