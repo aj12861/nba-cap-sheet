@@ -15,7 +15,6 @@
   "Blake Wesley": "2027-03-20",
   "Jordan Miller": "2027-01-15",
   "Austin Reaves": "2027-01-15",
-  "Gary Trent Jr.": "2027-01-15",
   "Ayo Dosunmu": "2027-01-15",
   "Jaylen Clark": "2027-01-15",
   "Saddiq Bey": "2027-03-17",
@@ -29,6 +28,7 @@
   "Collin Gillespie": "2027-01-15",
   "Jordan Goodwin": "2027-01-15",
   "Oso Ighodaro": "2027-04-19",
+  "Gary Trent Jr.": "2027-03-25",
   "Gabe Vincent": "2027-02-23",
   "Jaden Bradley": "2026-12-21",
   "Cam Thomas": "2027-03-02"
@@ -226,7 +226,7 @@
    },
    {
     "from": "Tyus Jones",
-    "amt": 0.110658,
+    "amt": 0.11068,
     "exp": "2027-02-05"
    }
   ],
@@ -277,7 +277,7 @@
    },
    {
     "from": "Bobby Portis",
-    "amt": 0.085763,
+    "amt": 0.085673,
     "exp": "2027-07-06"
    }
   ],
@@ -372,14 +372,14 @@
     "st": 1
    },
    {
-    "from": "Aaron Gordon",
-    "amt": 7.501847,
-    "exp": "2027-12-17"
-   },
-   {
     "from": "Hunter Tyson",
     "amt": 2.221677,
     "exp": "2027-02-05"
+   },
+   {
+    "from": "Aaron Gordon",
+    "amt": 1.46483,
+    "exp": "2027-12-16"
    }
   ],
   "DAL": [
@@ -428,7 +428,7 @@
    },
    {
     "from": "Devin Carter",
-    "amt": 5.15808,
+    "amt": 5.17372,
     "exp": "2027-07-06"
    },
    {
