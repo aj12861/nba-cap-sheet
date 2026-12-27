@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-25",
+ "asOf": "2026-12-27",
  "until": {
   "Donovan Mitchell": "2027-01-08",
   "Jaden McDaniels": "2027-04-19",
@@ -239,7 +239,7 @@
    {
     "from": "Ja Morant",
     "amt": 2.163172,
-    "exp": "2027-07-06"
+    "exp": "2027-06-29"
    }
   ],
   "BOS": [
@@ -324,7 +324,7 @@
    {
     "from": "Walker Kessler",
     "amt": 15.056444,
-    "exp": "2027-07-07",
+    "exp": "2027-07-08",
     "st": 1
    },
    {
@@ -352,6 +352,23 @@
     "exp": "2027-07-06"
    }
   ],
+  "NOP": [
+   {
+    "from": "Trey Murphy III",
+    "amt": 11.5,
+    "exp": "2027-12-11"
+   },
+   {
+    "from": "Jordan Hawkins",
+    "amt": 7.021895,
+    "exp": "2027-09-08"
+   },
+   {
+    "from": "Jose Alvarado",
+    "amt": 4.5,
+    "exp": "2027-02-05"
+   }
+  ],
   "MIN": [
    {
     "from": "Mike Conley Jr.",
@@ -370,6 +387,11 @@
     "amt": 10.232558,
     "exp": "2027-08-20",
     "st": 1
+   },
+   {
+    "from": "Zeke Nnaji",
+    "amt": 7.466667,
+    "exp": "2027-12-16"
    },
    {
     "from": "Hunter Tyson",
@@ -392,6 +414,11 @@
     "from": "Jaden Hardy",
     "amt": 2.90952,
     "exp": "2027-02-05"
+   },
+   {
+    "from": "Ryan Nembhard",
+    "amt": 2.150917,
+    "exp": "2027-07-19"
    }
   ],
   "ORL": [
@@ -429,7 +456,7 @@
    {
     "from": "Devin Carter",
     "amt": 5.17372,
-    "exp": "2027-07-06"
+    "exp": "2027-06-30"
    },
    {
     "from": "Nique Clifford",
@@ -444,15 +471,13 @@
     "exp": "2027-02-05"
    },
    {
+    "from": "Jalen Green",
+    "amt": 3.466095,
+    "exp": "2027-12-04"
+   },
+   {
     "from": "Nigel Hayes-Davis",
     "amt": 2.048494,
-    "exp": "2027-02-05"
-   }
-  ],
-  "NOP": [
-   {
-    "from": "Jose Alvarado",
-    "amt": 4.5,
     "exp": "2027-02-05"
    }
   ],
@@ -475,6 +500,11 @@
   ],
   "LAC": [
    {
+    "from": "Kawhi Leonard",
+    "amt": 3.16849,
+    "exp": "2027-09-14"
+   },
+   {
     "from": "Kobe Brown",
     "amt": 2.65488,
     "exp": "2027-02-05"
@@ -487,12 +517,19 @@
    {
     "from": "John Collins",
     "amt": 0.339164,
-    "exp": "2027-07-06"
+    "exp": "2027-07-08"
    },
    {
     "from": "Chris Paul",
     "amt": 0.145357,
     "exp": "2027-02-05"
+   }
+  ],
+  "POR": [
+   {
+    "from": "Kris Murray",
+    "amt": 3.132,
+    "exp": "2027-06-29"
    }
   ],
   "ATL": [
@@ -505,6 +542,11 @@
     "from": "Luke Kennard",
     "amt": 2.168224,
     "exp": "2027-02-05"
+   },
+   {
+    "from": "Ryan Nembhard",
+    "amt": 2.150917,
+    "exp": "2027-09-22"
    },
    {
     "from": "Trae Young",
@@ -523,7 +565,7 @@
    {
     "from": "Kam Jones",
     "amt": 1.075459,
-    "exp": "2027-07-06"
+    "exp": "2027-06-24"
    }
   ],
   "NYK": [
