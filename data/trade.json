@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-27",
+ "asOf": "2026-12-28",
  "until": {
   "Donovan Mitchell": "2027-01-08",
   "Jaden McDaniels": "2027-04-19",
@@ -7,7 +7,6 @@
   "Payton Pritchard": "2027-04-16",
   "Neemias Queta": "2027-01-06",
   "Coby White": "2027-01-15",
-  "Naji Marshall": "2027-02-02",
   "Spencer Jones": "2027-01-15",
   "Jalen Duren": "2027-01-15",
   "Stephen Curry": "2027-03-25",
@@ -35,17 +34,17 @@
  },
  "alone": {
   "Dorian Finney-Smith": "2026-11-22",
-  "Jordan Poole": "2027-02-11",
-  "Trey Murphy III": "2027-02-11",
+  "Jordan Poole": "2027-02-10",
+  "Trey Murphy III": "2027-02-10",
   "Buddy Hield": "2026-11-27",
-  "Rui Hachimura": "2027-02-17",
-  "Derrick Jones Jr.": "2027-02-17",
-  "Kris Dunn": "2027-02-17",
-  "Aaron Gordon": "2027-02-17",
-  "Zeke Nnaji": "2027-02-17",
-  "Michael Porter Jr.": "2027-02-11",
+  "Rui Hachimura": "2027-02-10",
+  "Derrick Jones Jr.": "2027-02-10",
+  "Kris Dunn": "2027-02-10",
+  "Aaron Gordon": "2027-02-10",
+  "Zeke Nnaji": "2027-02-10",
+  "Michael Porter Jr.": "2027-02-10",
   "Jalen Green": "2027-02-03",
-  "Terance Mann": "2027-02-11",
+  "Terance Mann": "2027-02-10",
   "AJ Johnson": "2026-11-08",
   "Nique Clifford": "2027-01-08",
   "Dejounte Murray": "2027-02-03"
@@ -75,9 +74,6 @@
   "Gary Trent Jr."
  ],
  "poison": [
-  "Cason Wallace",
-  "Victor Wembanyama",
-  "Keyonte George",
   "Brandon Miller",
   "Ausar Thompson",
   "Amen Thompson",
@@ -202,12 +198,12 @@
    {
     "from": "LaMelo Ball",
     "amt": 40.77052,
-    "exp": "2027-07-06"
+    "exp": "2027-07-10"
    },
    {
     "from": "Buddy Hield",
     "amt": 9.658536,
-    "exp": "2027-09-26"
+    "exp": "2027-09-27"
    },
    {
     "from": "Collin Sexton",
@@ -473,7 +469,7 @@
    {
     "from": "Jalen Green",
     "amt": 3.466095,
-    "exp": "2027-12-04"
+    "exp": "2027-12-03"
    },
    {
     "from": "Nigel Hayes-Davis",
@@ -592,7 +588,7 @@
   "MEM": 4.694,
   "MIA": 3.379,
   "MIL": 15.044,
-  "NOP": 7.044,
+  "NOP": 7.544,
   "PHI": 0.044,
   "POR": 15.044,
   "SAC": 15.044,
