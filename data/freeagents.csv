@@ -59,8 +59,6 @@ DET,Javonte Green,SG,33,UFA,,Early Bird,2.6,5
 DET,Taurean Prince,SF,32,UFA,,Bird,2.6,2.6
 DET,Tolu Smith,F,26,RFA,,Bird,2.6,2.6
 GSW,Jimmy Butler III,SF,37,UFA,,Bird,15,30
-GSW,Draymond Green,PF,36,UFA,,Bird,12,20
-GSW,Kristaps Porziņģis,PF,31,NG,20.00,Bird,16,22
 GSW,Al Horford,C,40,PO,7.16,Early Bird,3,6
 GSW,De'Anthony Melton,SG,28,PO,6.37,Early Bird,8,12
 GSW,Gary Payton II,PG,34,UFA,,Bird,2.6,4
@@ -68,6 +66,7 @@ GSW,Georges Niang,PF,33,UFA,,Non-Bird,2.6,4
 GSW,Charles Bassey,C,26,UFA,,Early Bird,5,9
 GSW,Brandon Williams,PG,26,UFA,,Non-Bird,4,8
 GSW,Will Richard,G,24,NG,2.53,Early Bird,2.6,5
+GSW,Anthony Davis,C,33,PO,62.79,Bird,40,52
 HOU,Kevin Durant,SF,38,PO,46.10,Bird,35,46
 HOU,Fred VanVleet,PG,32,UFA,,Bird,14,22
 HOU,Marcus Smart,PG,32,PO,6.37,Non-Bird,5,8
@@ -203,7 +202,8 @@ UTA,Svi Mykhailiuk,SG,29,NG,4.03,Bird,3,6
 UTA,Kyle Filipowski,PF,23,NG,3.00,Bird,5,9
 UTA,Isaiah Collier,PG,22,UFA,,Bird,6,10
 UTA,Cam Thomas,PG,25,NG,3.22,Non-Bird,3,7
-WAS,Anthony Davis,C,33,PO,62.79,Bird,40,52
+WAS,Draymond Green,PF,36,UFA,,Bird,12,20
+WAS,Kristaps Porziņģis,PF,31,NG,20.00,Bird,16,22
 WAS,Bilal Coulibaly,SF,22,RFA,,Bird,10,16
 WAS,Deandre Ayton,C,28,UFA,,Early Bird,3,7
 WAS,Tre Mann,PG,25,TO,8.00,Bird,5,8
